@@ -28,11 +28,17 @@ export type Project = {
   active?: boolean;
 };
 
-export type EducationItem = {
-  school: string;
+// Shape of a certification entry. The data lives in `certifications.json`
+// (the single source of truth) so entries can be added/edited without touching
+// component code — just append to that array and rebuild.
+export type Certification = {
   credential: string;
+  school: string;
   range: string;
   detail: string;
+  focus?: string[];
+  provider?: string;
+  credentialUrl?: string;
 };
 
 export const profile = {
@@ -260,12 +266,5 @@ export const projects: Project[] = [
   },
 ];
 
-export const education: EducationItem[] = [
-  {
-    school: 'Software Engineering Practice',
-    credential: 'Full Stack and Cloud Architecture',
-    range: '2018 - Present',
-    detail:
-      'Continuous engineering practice across backend systems, cloud workflows, security, and developer tooling.',
-  },
-];
+// Certification data now lives in `certifications.json` (imported by the
+// Certifications component) so it can be maintained independently of code.
