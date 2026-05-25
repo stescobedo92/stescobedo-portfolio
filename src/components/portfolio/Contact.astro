@@ -216,13 +216,13 @@ const emailjsPublicKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY ?? 'jT77mOiOR
     type Fields = { name: string; email: string; subject: string; message: string };
 
     const openMailClient = (fields: Fields) => {
-      const mailto = new URL('mailto:stescobedo.31@gmail.com');
-      mailto.searchParams.set('subject', `Portfolio dispatch: ${fields.subject}`);
-      mailto.searchParams.set(
-        'body',
+      // mailto: is an opaque URI — build it with encodeURIComponent rather than
+      // URL.searchParams, which isn't reliable for non-hierarchical schemes.
+      const subject = encodeURIComponent(`Portfolio dispatch: ${fields.subject}`);
+      const body = encodeURIComponent(
         `From: ${fields.name}\nEmail: ${fields.email}\nSubject: ${fields.subject}\n\n${fields.message}`,
       );
-      window.location.href = mailto.toString();
+      window.location.href = `mailto:stescobedo.31@gmail.com?subject=${subject}&body=${body}`;
     };
 
     // Preferred channel: EmailJS (renders the custom HTML template).
