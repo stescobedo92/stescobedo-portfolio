@@ -1,0 +1,174 @@
+<!--
+  Portfolio contact notification — email template
+  ------------------------------------------------
+  Aesthetic: IDE / terminal "incoming transmission", matching the portfolio
+  (navy + emerald, monospace). Built email-safe: table layout, inline CSS, no
+  JS/animations, web-safe monospace fallback (Courier).
+
+  Placeholders use EmailJS syntax: {{name}} {{email}} {{subject}} {{message}}
+  (swap the braces for another provider's syntax if you migrate.)
+  Paste this into your EmailJS template editor (Content → Edit Content → Code).
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="supported-color-schemes" content="dark" />
+    <title>New dispatch</title>
+    <style>
+      /* Progressive enhancement only — inline styles do the real work. */
+      body { margin: 0; padding: 0; width: 100% !important; }
+      a { text-decoration: none; }
+      .msg-body { white-space: pre-wrap; }
+      @media (max-width: 620px) {
+        .card { width: 100% !important; }
+        .px { padding-left: 22px !important; padding-right: 22px !important; }
+        .meta-label { display: block !important; width: auto !important; padding-bottom: 2px !important; }
+        .meta-value { display: block !important; }
+      }
+    </style>
+  </head>
+  <body style="margin:0; padding:0; background-color:#0d162a;">
+    <!-- Preheader (hidden preview text) -->
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:#0d162a; font-size:1px; line-height:1px;">
+      New dispatch from {{name}} — {{subject}}
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0d162a; background-image:radial-gradient(circle at 50% 0%, #16203a 0%, #0d162a 60%);">
+      <tr>
+        <td align="center" style="padding:40px 16px;">
+
+          <!-- CARD -->
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="card" style="width:600px; max-width:600px; background-color:#161e34; border:1px solid #2a3a5e; border-radius:14px; overflow:hidden;">
+
+            <!-- accent bar -->
+            <tr>
+              <td style="height:3px; line-height:3px; font-size:0; background-color:#34d399; background-image:linear-gradient(90deg,#6ee7b7,#34d399,#10b981);">&nbsp;</td>
+            </tr>
+
+            <!-- title bar -->
+            <tr>
+              <td style="padding:14px 22px; background-color:#0d162a; border-bottom:1px solid #2a3a5e;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:13px; color:#94a3b8;">
+                      <span style="color:#fb7185;">●</span>
+                      <span style="color:#fbbf24;">●</span>
+                      <span style="color:#34d399;">●</span>
+                      <span style="color:#a7f3d0; padding-left:10px;">&#47;inbox&#47;new_message.ts</span>
+                    </td>
+                    <td align="right" style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase;">
+                      <span style="color:#6ee7b7;">●</span>
+                      <span style="color:#6ee7b7; padding-left:5px;">live</span>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- body -->
+            <tr>
+              <td class="px" style="padding:30px 34px 8px;">
+                <div style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:#6ee7b7;">
+                  &#47;&#47; incoming transmission
+                </div>
+                <div style="font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:26px; line-height:1.25; color:#f8fafc; padding-top:8px;">
+                  A new message just landed
+                </div>
+                <div style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:13px; line-height:1.6; color:#94a3b8; padding-top:8px;">
+                  Someone reached out through your portfolio. Details below.
+                </div>
+              </td>
+            </tr>
+
+            <!-- metadata block -->
+            <tr>
+              <td class="px" style="padding:18px 34px 6px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0d162a; border:1px solid #2a3a5e; border-radius:10px;">
+                  <tr>
+                    <td style="padding:16px 18px;">
+
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:14px;">
+                        <tr>
+                          <td class="meta-label" width="92" valign="top" style="color:#6ee7b7; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; padding:6px 0;">from</td>
+                          <td class="meta-value" valign="top" style="color:#f8fafc; padding:6px 0;">{{name}}</td>
+                        </tr>
+                        <tr><td colspan="2" style="border-top:1px dashed #233152; font-size:0; line-height:0;">&nbsp;</td></tr>
+                        <tr>
+                          <td class="meta-label" width="92" valign="top" style="color:#6ee7b7; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; padding:6px 0;">reply-to</td>
+                          <td class="meta-value" valign="top" style="padding:6px 0;">
+                            <a href="mailto:{{email}}" style="color:#7dd3fc; text-decoration:underline;">{{email}}</a>
+                          </td>
+                        </tr>
+                        <tr><td colspan="2" style="border-top:1px dashed #233152; font-size:0; line-height:0;">&nbsp;</td></tr>
+                        <tr>
+                          <td class="meta-label" width="92" valign="top" style="color:#6ee7b7; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; padding:6px 0;">re</td>
+                          <td class="meta-value" valign="top" style="color:#fcd34d; padding:6px 0;">{{subject}}</td>
+                        </tr>
+                      </table>
+
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- message -->
+            <tr>
+              <td class="px" style="padding:14px 34px 4px;">
+                <div style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#6ee7b7; padding-bottom:8px;">message</div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td style="border-left:3px solid #34d399; background-color:#0d162a; border-radius:0 8px 8px 0; padding:16px 18px;">
+                      <div class="msg-body" style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:14px; line-height:1.7; color:#e2e8f0;">{{message}}</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- CTA -->
+            <tr>
+              <td class="px" style="padding:24px 34px 30px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="center" bgcolor="#34d399" style="border-radius:8px; background-color:#34d399; background-image:linear-gradient(135deg,#6ee7b7,#34d399);">
+                      <a href="mailto:{{email}}?subject=Re:%20{{subject}}" style="display:inline-block; padding:13px 26px; font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:14px; font-weight:bold; color:#0d162a; border-radius:8px;">
+                        ↳ reply to {{name}}
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- footer -->
+            <tr>
+              <td style="padding:16px 34px; background-color:#0d162a; border-top:1px solid #2a3a5e;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:11px; color:#64748b;">
+                  <tr>
+                    <td>
+                      <span style="color:#34d399;">⎇</span>
+                      <span style="padding-left:6px;">sent from your portfolio</span>
+                    </td>
+                    <td align="right">
+                      <a href="https://stescobedo92.github.io/stescobedo-portfolio" style="color:#6ee7b7;">@stescobedo92</a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+          </table>
+          <!-- /CARD -->
+
+          <div style="font-family:'JetBrains Mono','Courier New',Courier,monospace; font-size:10px; color:#3f4d6b; padding-top:18px;">// EOF · end of transmission</div>
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

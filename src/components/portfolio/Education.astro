@@ -1,122 +1,722 @@
 ---
 import Section from './Section.astro';
-import { education } from '../../data/portfolio';
+import type { Certification } from '../../data/portfolio';
+import certificationsData from '../../data/certifications.json';
+
+// Single source of truth: edit `src/data/certifications.json` to add or update
+// entries — the cards render whatever the array contains (0, 1, or many).
+const certifications = certificationsData as Certification[];
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const nowYear = new Date().getFullYear();
+
+const startYearOf = (range: string) => {
+  const m = range.match(/\d{4}/);
+  return m ? Number(m[0]) : null;
+};
+
+const isOngoing = (range: string) => /present|now|current/i.test(range);
+
+const yearsSince = (range: string) => {
+  const start = startYearOf(range);
+  return start ? Math.max(1, nowYear - start) : null;
+};
+
+const rangeLabel = (range: string) => {
+  const m = range.match(/(\d{4})\s*[-–—]\s*(\d{4}|present|now|current)/i);
+  const from = m?.[1] ?? range;
+  const to = isOngoing(range) ? 'now' : (m?.[2] ?? '');
+  return { from, to };
+};
+
+const views = certifications.map((item, index) => ({
+  item,
+  index,
+  ongoing: isOngoing(item.range),
+  years: yearsSince(item.range),
+  startYear: startYearOf(item.range),
+  ...rangeLabel(item.range),
+}));
+
+// Header "uptime" = longest continuous span across all modules.
+const uptime = views.reduce((max, v) => Math.max(max, v.years ?? 0), 0);
 ---
 
-<Section title="Education" titleKey="sections.education" id="education">
-  <div class="timeline">
-    {education.map((item) => (
-      <article>
-        <div class="date">{item.range}</div>
-        <div class="marker" aria-hidden="true"></div>
-        <div class="content">
-          <h3>{item.credential}</h3>
-          <p class="school">{item.school}</p>
-          <p>{item.detail}</p>
-        </div>
-      </article>
-    ))}
+<Section title="Certifications" id="certifications">
+  <div class="edu">
+    <!-- COMMAND HEADER — certifications framed as a never-ending log stream -->
+    <header class="edu-cmd" aria-hidden="true">
+      <span class="edu-prompt">
+        <span class="p-path">~/certificate</span>
+        <span class="p-dollar">$</span>
+        <span class="p-cmd">
+          <span class="c-bin">tail</span>
+          <span class="c-flag">-f</span>
+          <span class="c-arg">certs.log</span>
+        </span>
+        <span class="p-caret"></span>
+      </span>
+
+      <span class="edu-stats">
+        <span class="edu-stat">
+          <span class="s-key">uptime</span>
+          <span class="s-val" data-uptime>{uptime}y+</span>
+        </span>
+        <span class="s-sep"></span>
+        <span class="edu-stat">
+          <span class="s-key">status</span>
+          <span class="s-val s-live"><span class="live-dot"></span>live</span>
+        </span>
+      </span>
+    </header>
+
+    <!-- LEARNING MODULES -->
+    <ol class="edu-modules">
+      {views.map(({ item, index, ongoing, years, from, to, startYear }) => (
+        <li class="edu-module" data-start-year={startYear ?? ''} style={`--delay: ${index * 90}ms;`}>
+          <article class="edu-card">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+
+            <header class="edu-head">
+              <span class="edu-index">{pad2(index + 1)}</span>
+              <span class="edu-tag">module</span>
+              <span class="edu-range">
+                <span class="r-from">{from}</span>
+                {to && (
+                  <>
+                    <span class="r-arrow" aria-hidden="true">→</span>
+                    <span class={`r-to ${ongoing ? 'r-now' : ''}`}>{to}</span>
+                  </>
+                )}
+              </span>
+              {item.provider && (
+                <span class="edu-provider" aria-label={`Issued by ${item.provider}`}>
+                  <span class="provider-key">issued by</span>
+                  <span class="provider-name">{item.provider}</span>
+                </span>
+              )}
+              <span class="edu-spacer" aria-hidden="true"></span>
+              {ongoing && (
+                <span class="edu-live" aria-label="Currently learning">
+                  <span class="live-dot"></span>
+                  <span>learning</span>
+                </span>
+              )}
+            </header>
+
+            <h3 class="edu-title">{item.credential}</h3>
+
+            <p class="edu-school">
+              <span class="school-glyph" aria-hidden="true">❯</span>
+              {item.school}
+            </p>
+
+            <p class="edu-detail">{item.detail}</p>
+
+            {item.focus && item.focus.length > 0 && (
+              <ul class="edu-focus" aria-label="Focus areas">
+                {item.focus.map((f) => (
+                  <li class="focus-chip">
+                    <span class="chip-plus" aria-hidden="true">+</span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <footer class="edu-foot">
+              {years !== null && (
+                <span class="uptime-cell">
+                  <span class="u-key">uptime</span>
+                  <span class="u-val">{years}y</span>
+                </span>
+              )}
+              <span class="edu-bar" aria-hidden="true">
+                <span class="bar-fill"></span>
+              </span>
+              <span class="ongoing" aria-hidden="true">
+                <span class="ongoing-glyph">∞</span>
+                {ongoing ? 'streaming' : 'archived'}
+              </span>
+            </footer>
+          </article>
+        </li>
+      ))}
+    </ol>
   </div>
 </Section>
 
 <style>
-  .timeline {
-    display: grid;
-    gap: 1.5rem;
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap');
+
+  .edu {
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --display: 'Fraunces', Georgia, serif;
+    --emerald-100: rgb(187 247 208);
+    --emerald-300: rgb(167 243 208);
+    --emerald-400: rgb(110 231 183);
+    --emerald-500: rgb(52 211 153);
+    --navy-900: rgb(22 30 52);
+    --navy-800: rgb(28 38 70);
+    --navy-700: rgb(34 46 78);
+    --slate-100: rgb(248 250 252);
+    --amber-300: rgb(252 211 77);
+    --sky-300: rgb(125 211 252);
+    max-width: 980px;
   }
 
-  article {
-    display: grid;
-    grid-template-columns: 150px 42px minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .date {
-    color: rgb(110 231 183);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.86rem;
-    line-height: 1.5;
-    text-align: right;
-  }
-
-  .marker {
+  /* ─────────────────  COMMAND HEADER  ───────────────── */
+  .edu-cmd {
     position: relative;
     display: flex;
-    justify-content: center;
-    min-height: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 1.4rem;
+    margin: -0.75rem 0 1.5rem;
+    padding: 0.8rem 1.05rem;
+    border: 1px solid rgba(187, 247, 208, 0.14);
+    border-radius: 12px;
+    background:
+      linear-gradient(180deg, rgba(34, 46, 78, 0.4), rgba(22, 30, 52, 0.6)),
+      repeating-linear-gradient(135deg, transparent 0 14px, rgba(110, 231, 183, 0.04) 14px 15px);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
   }
 
-  .marker::before {
-    content: '';
-    width: 2px;
-    min-height: 100%;
-    background: linear-gradient(rgb(52 211 153), rgba(52, 211, 153, 0.08));
-  }
-
-  .marker::after {
+  .edu-cmd::before {
     content: '';
     position: absolute;
-    top: 0.35rem;
-    width: 0.8rem;
-    height: 0.8rem;
-    border: 3px solid rgb(22 30 52);
-    border-radius: 999px;
-    background: rgb(52 211 153);
+    inset: 0;
+    background: radial-gradient(circle at 0% 50%, rgba(110, 231, 183, 0.08), transparent 42%);
+    pointer-events: none;
   }
 
-  .content {
-    padding-left: 0.5rem;
-    color: rgb(203 213 225);
+  .edu-prompt {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.36rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
   }
 
-  h3 {
+  .p-path { color: var(--amber-300); }
+  .p-dollar { color: var(--emerald-400); margin: 0 0.15rem; }
+  .p-cmd { display: inline-flex; gap: 0.4rem; }
+  .c-bin { color: var(--slate-100); font-weight: 600; }
+  .c-flag { color: rgba(187, 247, 208, 0.7); }
+  .c-arg { color: var(--emerald-300); }
+
+  .p-caret {
+    display: inline-block;
+    width: 8px;
+    height: 1.05em;
+    margin-left: 0.25rem;
+    background: var(--emerald-400);
+    animation: edu-blink 1.05s steps(1) infinite;
+    vertical-align: -3px;
+  }
+
+  @keyframes edu-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+  .edu-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+  }
+
+  .edu-stat { display: inline-flex; align-items: baseline; gap: 0.4rem; }
+
+  .s-key {
+    color: rgba(110, 231, 183, 0.65);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.6rem;
+  }
+
+  .s-val { color: var(--slate-100); font-weight: 700; }
+
+  .s-val.s-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    color: var(--emerald-400);
+    text-transform: lowercase;
+    letter-spacing: 0.04em;
+  }
+
+  .s-sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(187, 247, 208, 0.25);
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald-400);
+    box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.6);
+    animation: edu-pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes edu-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.6); }
+    70% { box-shadow: 0 0 0 7px rgba(110, 231, 183, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(110, 231, 183, 0); }
+  }
+
+  /* ─────────────────  MODULES  ───────────────── */
+  .edu-modules {
+    list-style: none;
     margin: 0;
-    color: rgb(248 250 252);
-    font-size: 1.2rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
   }
 
-  .school {
-    margin: 0.25rem 0 0.75rem;
-    color: rgb(148 163 184);
+  .edu-module {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: edu-rise 620ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: var(--delay);
   }
 
-  p {
-    line-height: 1.7;
+  @keyframes edu-rise { to { opacity: 1; transform: translateY(0); } }
+
+  .edu-card {
+    position: relative;
+    padding: 1.15rem 1.3rem 1.2rem;
+    border: 1px solid rgba(187, 247, 208, 0.12);
+    border-radius: 12px;
+    background:
+      linear-gradient(180deg, rgba(34, 46, 78, 0.62), rgba(28, 38, 70, 0.5)),
+      radial-gradient(circle at 100% 0%, rgba(110, 231, 183, 0.1), transparent 55%);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    transition:
+      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 240ms ease,
+      box-shadow 280ms ease;
   }
 
-  :global(html:not(.dark)) .content {
-    color: rgb(48 62 98);
+  /* faint scanline texture */
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 5px,
+      rgba(110, 231, 183, 0.025) 5px 6px
+    );
+    opacity: 0.5;
+    pointer-events: none;
   }
 
-  :global(html:not(.dark)) h3 {
-    color: rgb(22 30 52);
+  .edu-module:hover .edu-card {
+    transform: translateY(-3px);
+    border-color: rgba(110, 231, 183, 0.45);
+    box-shadow: 0 18px 44px rgba(4, 12, 32, 0.45);
   }
 
-  :global(html:not(.dark)) .school {
-    color: rgb(71 85 105);
+  /* CORNER BRACKETS */
+  .corner {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border: 1.5px solid rgba(110, 231, 183, 0.5);
+    pointer-events: none;
+    opacity: 0.35;
+    transition: opacity 280ms ease;
+  }
+  .corner.tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+  .corner.tr { top: -1px; right: -1px; border-left: 0; border-bottom: 0; border-top-right-radius: 6px; }
+  .corner.bl { bottom: -1px; left: -1px; border-right: 0; border-top: 0; border-bottom-left-radius: 6px; }
+  .corner.br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+
+  .edu-module:hover .corner { opacity: 1; }
+
+  /* HEAD ROW */
+  .edu-head {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.7rem;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px dashed rgba(187, 247, 208, 0.16);
   }
 
-  :global(html:not(.dark)) .marker::after {
-    border-color: white;
+  .edu-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.7rem;
+    height: 1.45rem;
+    padding: 0 0.4rem;
+    border-radius: 5px;
+    background: rgba(22, 30, 52, 0.6);
+    border: 1px solid rgba(110, 231, 183, 0.22);
+    color: var(--amber-300);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 
+  .edu-tag {
+    color: rgba(110, 231, 183, 0.7);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .edu-range {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(110, 231, 183, 0.08);
+    border: 1px solid rgba(110, 231, 183, 0.2);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+  }
+
+  .edu-provider {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.34rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    font-family: var(--mono);
+    font-size: 0.66rem;
+  }
+
+  .provider-key {
+    color: rgba(196, 181, 253, 0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.55rem;
+  }
+
+  .provider-name {
+    color: rgb(196 181 253);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .r-from { color: rgba(187, 247, 208, 0.7); }
+  .r-arrow { color: rgba(110, 231, 183, 0.6); }
+  .r-to { color: var(--emerald-100); font-weight: 600; }
+  .r-to.r-now { color: var(--emerald-400); }
+
+  .edu-spacer { flex: 1; }
+
+  .edu-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.16rem 0.6rem;
+    border: 1px solid rgba(110, 231, 183, 0.5);
+    border-radius: 999px;
+    background: rgba(110, 231, 183, 0.12);
+    color: var(--emerald-400);
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* TITLE — the editorial focal point */
+  .edu-title {
+    margin: 0;
+    color: var(--slate-100);
+    font-family: var(--display);
+    font-size: clamp(1.45rem, 3.4vw, 1.95rem);
+    font-style: italic;
+    font-weight: 400;
+    font-variation-settings: 'opsz' 144, 'WONK' 1;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+
+  .edu-school {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0.9rem;
+    color: var(--emerald-300);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
+  }
+
+  .school-glyph { color: rgba(110, 231, 183, 0.6); }
+
+  .edu-detail {
+    margin: 0 0 1rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid rgba(110, 231, 183, 0.28);
+    color: rgba(187, 247, 208, 0.78);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.65;
+    max-width: 70ch;
+  }
+
+  /* FOCUS CHIPS */
+  .edu-focus {
+    list-style: none;
+    margin: 0 0 1.15rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .focus-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(22, 30, 52, 0.5);
+    border: 1px solid rgba(187, 247, 208, 0.12);
+    color: var(--emerald-100);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
+  }
+
+  .edu-module:hover .focus-chip {
+    border-color: rgba(110, 231, 183, 0.3);
+  }
+
+  .focus-chip:hover {
+    transform: translateY(-2px);
+    border-color: rgba(110, 231, 183, 0.55);
+    background: rgba(110, 231, 183, 0.08);
+  }
+
+  .chip-plus { color: var(--emerald-400); font-weight: 700; }
+
+  /* FOOTER — uptime + indeterminate "always building" scanner */
+  .edu-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed rgba(187, 247, 208, 0.14);
+    font-family: var(--mono);
+  }
+
+  .uptime-cell {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.34rem;
+    flex-shrink: 0;
+  }
+
+  .u-key {
+    color: rgba(110, 231, 183, 0.6);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .u-val { color: var(--amber-300); font-size: 0.78rem; font-weight: 700; }
+
+  .edu-bar {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    min-width: 60px;
+    border-radius: 999px;
+    background: rgba(110, 231, 183, 0.12);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    position: absolute;
+    inset: 0;
+    width: 38%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, var(--emerald-400), transparent);
+    transform: translateX(-120%);
+    animation: edu-scan 2.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+
+  @keyframes edu-scan {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(360%); }
+  }
+
+  .ongoing {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    flex-shrink: 0;
+    color: rgba(187, 247, 208, 0.55);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .ongoing-glyph {
+    color: var(--emerald-400);
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  /* ═══════════════════════  LIGHT MODE  ═══════════════════════ */
+  :global(html:not(.dark)) .edu-cmd {
+    background: linear-gradient(180deg, rgb(255 255 255), rgb(248 250 252));
+    border-color: rgb(226 232 240);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+  :global(html:not(.dark)) .p-path { color: rgb(180 83 9); }
+  :global(html:not(.dark)) .p-dollar { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .c-bin { color: rgb(15 23 42); }
+  :global(html:not(.dark)) .c-flag { color: rgb(71 85 105); }
+  :global(html:not(.dark)) .c-arg { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .p-caret { background: rgb(5 150 105); }
+  :global(html:not(.dark)) .s-key { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .s-val { color: rgb(15 23 42); }
+  :global(html:not(.dark)) .s-val.s-live { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .s-sep { background: rgb(203 213 225); }
+  :global(html:not(.dark)) .live-dot { background: rgb(5 150 105); }
+
+  :global(html:not(.dark)) .edu-card {
+    background:
+      linear-gradient(180deg, rgb(255 255 255), rgb(248 250 252)),
+      radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.08), transparent 60%);
+    border-color: rgb(226 232 240);
+  }
+  :global(html:not(.dark)) .edu-card::before {
+    background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(15, 23, 42, 0.02) 5px 6px);
+  }
+  :global(html:not(.dark)) .edu-module:hover .edu-card {
+    border-color: rgb(5 150 105);
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.1);
+  }
+  :global(html:not(.dark)) .corner { border-color: rgb(5 150 105); }
+
+  :global(html:not(.dark)) .edu-head { border-bottom-color: rgb(226 232 240); }
+  :global(html:not(.dark)) .edu-index {
+    background: rgb(254 252 232);
+    border-color: rgb(254 240 138);
+    color: rgb(133 77 14);
+  }
+  :global(html:not(.dark)) .edu-tag { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .edu-range {
+    background: rgb(236 253 245);
+    border-color: rgb(167 243 208);
+  }
+  :global(html:not(.dark)) .r-from { color: rgb(71 85 105); }
+  :global(html:not(.dark)) .r-arrow { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .r-to { color: rgb(6 78 59); }
+  :global(html:not(.dark)) .r-to.r-now { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .edu-provider {
+    background: rgb(245 243 255);
+    border-color: rgb(196 181 253);
+  }
+  :global(html:not(.dark)) .provider-key { color: rgb(124 58 237); }
+  :global(html:not(.dark)) .provider-name { color: rgb(109 40 217); }
+  :global(html:not(.dark)) .edu-live {
+    background: rgb(236 253 245);
+    border-color: rgb(5 150 105);
+    color: rgb(5 150 105);
+  }
+
+  :global(html:not(.dark)) .edu-title { color: rgb(22 30 52); }
+  :global(html:not(.dark)) .edu-school { color: rgb(15 118 110); }
+  :global(html:not(.dark)) .school-glyph { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .edu-detail {
+    color: rgb(51 65 85);
+    border-left-color: rgb(167 243 208);
+  }
+
+  :global(html:not(.dark)) .focus-chip {
+    background: rgb(248 250 252);
+    border-color: rgb(226 232 240);
+    color: rgb(15 23 42);
+  }
+  :global(html:not(.dark)) .focus-chip:hover {
+    background: rgb(236 253 245);
+    border-color: rgb(5 150 105);
+  }
+  :global(html:not(.dark)) .chip-plus { color: rgb(5 150 105); }
+
+  :global(html:not(.dark)) .edu-foot { border-top-color: rgb(226 232 240); }
+  :global(html:not(.dark)) .u-key { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .u-val { color: rgb(180 83 9); }
+  :global(html:not(.dark)) .edu-bar { background: rgb(209 250 229); }
+  :global(html:not(.dark)) .bar-fill {
+    background: linear-gradient(90deg, transparent, rgb(5 150 105), transparent);
+  }
+  :global(html:not(.dark)) .ongoing { color: rgb(100 116 139); }
+  :global(html:not(.dark)) .ongoing-glyph { color: rgb(5 150 105); }
+
+  /* ─────────────────────────  RESPONSIVE  ───────────────────────── */
   @media (max-width: 640px) {
-    article {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
+    .edu-cmd {
+      flex-direction: column;
+      align-items: flex-start;
     }
+    .edu-title { font-size: 1.4rem; }
+    .edu-foot { flex-wrap: wrap; gap: 0.6rem; }
+    .edu-bar { order: 3; flex-basis: 100%; }
+  }
 
-    .date {
-      text-align: left;
+  @media (prefers-reduced-motion: reduce) {
+    .edu-module,
+    .bar-fill,
+    .live-dot,
+    .p-caret {
+      animation: none !important;
     }
-
-    .marker {
-      display: none;
-    }
-
-    .content {
-      border-left: 2px solid rgb(52 211 153);
-      padding-left: 1rem;
-    }
+    .edu-module { opacity: 1; transform: none; }
+    .bar-fill { transform: none; width: 100%; opacity: 0.4; }
   }
 </style>
+
+<script>
+  // The "years" are computed at build time, so on a statically hosted site they
+  // would drift until the next rebuild. Recompute them from each entry's start
+  // year on the client so they stay accurate without a redeploy.
+  const refreshCertificationYears = () => {
+    const modules = Array.from(
+      document.querySelectorAll<HTMLElement>('#certifications .edu-module[data-start-year]'),
+    );
+    if (modules.length === 0) return;
+    const now = new Date().getFullYear();
+    let maxYears = 0;
+    modules.forEach((module) => {
+      const start = Number(module.dataset.startYear);
+      if (!Number.isFinite(start) || start <= 0) return;
+      const years = Math.max(1, now - start);
+      maxYears = Math.max(maxYears, years);
+      const cell = module.querySelector<HTMLElement>('.u-val');
+      if (cell) cell.textContent = `${years}y`;
+    });
+    const uptimeEl = document.querySelector<HTMLElement>('#certifications [data-uptime]');
+    if (uptimeEl && maxYears > 0) uptimeEl.textContent = `${maxYears}y+`;
+  };
+
+  document.addEventListener('astro:page-load', refreshCertificationYears);
+  refreshCertificationYears();
+</script>

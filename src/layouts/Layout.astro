@@ -39,13 +39,21 @@ const ghAvatar = (size: number) => `https://github.com/${profile.githubUsername}
 		<title>{title}</title>
 		<script is:inline>
 			const pageLanguage = 'en';
-			localStorage.setItem('language', pageLanguage);
 			document.documentElement.lang = pageLanguage;
 			document.documentElement.dataset.lang = pageLanguage;
-			if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-				document.documentElement.classList.add('dark')
-			} else {
-				document.documentElement.classList.remove('dark')
+			// Dark is the default theme; only an explicit user choice of "light"
+			// (saved by the theme toggle) opts out. The OS colour-scheme no longer
+			// forces light mode on first visit. Storage access is wrapped so a
+			// browser that blocks localStorage can't crash the inline script.
+			try {
+				localStorage.setItem('language', pageLanguage);
+				if (localStorage.theme === 'light') {
+					document.documentElement.classList.remove('dark');
+				} else {
+					document.documentElement.classList.add('dark');
+				}
+			} catch (_) {
+				document.documentElement.classList.add('dark');
 			}
 		</script>
 	</head>
