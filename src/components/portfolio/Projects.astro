@@ -570,7 +570,10 @@ const otherViews = otherProjects.map((project, index) => {
   const PAGE_SIZE = 3;
   const repoCache = new Map<string, GitHubRepo[]>();
 
-  const fetchOwnedRepos = async (user: string): Promise<GitHubRepo[]> => {
+  // Returns null on failure (e.g. GitHub rate limit) so the caller can tell a
+  // failed request apart from a user who simply has no more repos. Failures are
+  // not cached, so a later retry re-fetches.
+  const fetchOwnedRepos = async (user: string): Promise<GitHubRepo[] | null> => {
     const cached = repoCache.get(user);
     if (cached) return cached;
     try {
@@ -578,7 +581,7 @@ const otherViews = otherProjects.map((project, index) => {
         `https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed&type=owner`,
         { headers: { Accept: 'application/vnd.github+json' } },
       );
-      if (!response.ok) return [];
+      if (!response.ok) return null;
       const data = (await response.json()) as GitHubRepo[];
       const owned = data.filter(
         (repo) =>
@@ -589,7 +592,7 @@ const otherViews = otherProjects.map((project, index) => {
       repoCache.set(user, owned);
       return owned;
     } catch {
-      return [];
+      return null;
     }
   };
 
@@ -648,38 +651,36 @@ const otherViews = otherProjects.map((project, index) => {
     }
   };
 
-  // Client-side mirror of the server LANGS table — used to relabel cards that
-  // are built from live GitHub data (which only gives us the language name).
-  type LangView = { label: string; glyph: string; hue: string };
-  const LANG_META: Record<string, LangView> = {
-    rust:       { label: 'Rust',       glyph: '◆', hue: '247 154 65' },
-    cpp:        { label: 'C++',        glyph: '▣', hue: '116 199 236' },
-    c:          { label: 'C',          glyph: '▣', hue: '116 199 236' },
-    go:         { label: 'Go',         glyph: '◎', hue: '125 211 252' },
-    csharp:     { label: 'C#',         glyph: '◈', hue: '167 139 250' },
-    typescript: { label: 'TypeScript', glyph: '◇', hue: '96 165 250' },
-    javascript: { label: 'JavaScript', glyph: '◇', hue: '252 211 77' },
-    python:     { label: 'Python',     glyph: '○', hue: '252 211 77' },
-    powershell: { label: 'PowerShell', glyph: '⊳', hue: '96 165 250' },
-    shell:      { label: 'Shell',      glyph: '❯', hue: '110 231 183' },
-    generic:    { label: 'Code',       glyph: '◌', hue: '110 231 183' },
+  // Glyph + accent hue per language, keyed by GitHub's own language name
+  // (lower-cased). The card *label* always uses GitHub's real language name, so
+  // languages without a custom style (e.g. Dart, Astro) still show their real
+  // name instead of a generic "Code".
+  type LangStyle = { glyph: string; hue: string };
+  const LANG_STYLE: Record<string, LangStyle> = {
+    rust:       { glyph: '◆', hue: '247 154 65' },
+    'c++':      { glyph: '▣', hue: '116 199 236' },
+    c:          { glyph: '▣', hue: '116 199 236' },
+    go:         { glyph: '◎', hue: '125 211 252' },
+    'c#':       { glyph: '◈', hue: '167 139 250' },
+    typescript: { glyph: '◇', hue: '96 165 250' },
+    javascript: { glyph: '◇', hue: '252 211 77' },
+    python:     { glyph: '○', hue: '252 211 77' },
+    powershell: { glyph: '⊳', hue: '96 165 250' },
+    dart:       { glyph: '◐', hue: '125 211 252' },
+    astro:      { glyph: '✦', hue: '247 154 65' },
+    kotlin:     { glyph: '◈', hue: '196 181 253' },
+    swift:      { glyph: '◆', hue: '247 154 65' },
+    java:       { glyph: '◈', hue: '252 165 165' },
+    ruby:       { glyph: '◆', hue: '252 165 165' },
+    shell:      { glyph: '❯', hue: '110 231 183' },
   };
+  const GENERIC_STYLE: LangStyle = { glyph: '◌', hue: '110 231 183' };
 
+  type LangView = { label: string; glyph: string; hue: string };
   const langFromGitHub = (language: string | null): LangView => {
-    const l = (language ?? '').toLowerCase();
-    if (l === 'rust') return LANG_META.rust;
-    if (l === 'c++' || l === 'cpp') return LANG_META.cpp;
-    if (l === 'c') return LANG_META.c;
-    if (l === 'go') return LANG_META.go;
-    if (l === 'c#' || l === 'csharp') return LANG_META.csharp;
-    if (l === 'typescript') return LANG_META.typescript;
-    if (l === 'javascript') return LANG_META.javascript;
-    if (l === 'python') return LANG_META.python;
-    if (l === 'powershell') return LANG_META.powershell;
-    if (l === 'shell' || l === 'batchfile' || l === 'dockerfile' || l === 'makefile') {
-      return LANG_META.shell;
-    }
-    return LANG_META.generic;
+    const raw = (language ?? '').trim();
+    const style = LANG_STYLE[raw.toLowerCase()] ?? GENERIC_STYLE;
+    return { label: raw || 'Code', glyph: style.glyph, hue: style.hue };
   };
 
   const applyLanguage = (card: HTMLElement, language: string | null) => {
@@ -905,6 +906,18 @@ const otherViews = otherProjects.map((project, index) => {
       if (label) label.textContent = 'fetching…';
 
       const repos = await fetchOwnedRepos(user);
+
+      // Request failed (commonly GitHub's unauthenticated rate limit). Surface
+      // it and keep the button usable instead of silently doing nothing.
+      if (repos === null) {
+        if (label) label.textContent = 'rate-limited — retry later';
+        button.disabled = false;
+        window.setTimeout(() => {
+          if (label) label.textContent = previousLabel;
+        }, 4000);
+        return;
+      }
+
       const shown = collectShownNames();
       const remaining = repos.filter((repo) => !shown.has(repo.name.toLowerCase()));
       const next = remaining.slice(0, PAGE_SIZE);
