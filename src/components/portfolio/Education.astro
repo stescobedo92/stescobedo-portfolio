@@ -84,8 +84,12 @@ const uptime = views.reduce((max, v) => Math.max(max, v.years ?? 0), 0);
               <span class="edu-tag">module</span>
               <span class="edu-range">
                 <span class="r-from">{from}</span>
-                <span class="r-arrow" aria-hidden="true">→</span>
-                <span class={`r-to ${ongoing ? 'r-now' : ''}`}>{to}</span>
+                {to && (
+                  <>
+                    <span class="r-arrow" aria-hidden="true">→</span>
+                    <span class={`r-to ${ongoing ? 'r-now' : ''}`}>{to}</span>
+                  </>
+                )}
               </span>
               {item.provider && (
                 <span class="edu-provider" aria-label={`Issued by ${item.provider}`}>
