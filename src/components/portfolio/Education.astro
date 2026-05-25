@@ -34,6 +34,7 @@ const views = certifications.map((item, index) => ({
   index,
   ongoing: isOngoing(item.range),
   years: yearsSince(item.range),
+  startYear: startYearOf(item.range),
   ...rangeLabel(item.range),
 }));
 
@@ -59,7 +60,7 @@ const uptime = views.reduce((max, v) => Math.max(max, v.years ?? 0), 0);
       <span class="edu-stats">
         <span class="edu-stat">
           <span class="s-key">uptime</span>
-          <span class="s-val">{uptime}y+</span>
+          <span class="s-val" data-uptime>{uptime}y+</span>
         </span>
         <span class="s-sep"></span>
         <span class="edu-stat">
@@ -71,8 +72,8 @@ const uptime = views.reduce((max, v) => Math.max(max, v.years ?? 0), 0);
 
     <!-- LEARNING MODULES -->
     <ol class="edu-modules">
-      {views.map(({ item, index, ongoing, years, from, to }) => (
-        <li class="edu-module" style={`--delay: ${index * 90}ms;`}>
+      {views.map(({ item, index, ongoing, years, from, to, startYear }) => (
+        <li class="edu-module" data-start-year={startYear ?? ''} style={`--delay: ${index * 90}ms;`}>
           <article class="edu-card">
             <span class="corner tl" aria-hidden="true"></span>
             <span class="corner tr" aria-hidden="true"></span>
@@ -692,3 +693,30 @@ const uptime = views.reduce((max, v) => Math.max(max, v.years ?? 0), 0);
     .bar-fill { transform: none; width: 100%; opacity: 0.4; }
   }
 </style>
+
+<script>
+  // The "years" are computed at build time, so on a statically hosted site they
+  // would drift until the next rebuild. Recompute them from each entry's start
+  // year on the client so they stay accurate without a redeploy.
+  const refreshCertificationYears = () => {
+    const modules = Array.from(
+      document.querySelectorAll<HTMLElement>('#certifications .edu-module[data-start-year]'),
+    );
+    if (modules.length === 0) return;
+    const now = new Date().getFullYear();
+    let maxYears = 0;
+    modules.forEach((module) => {
+      const start = Number(module.dataset.startYear);
+      if (!Number.isFinite(start) || start <= 0) return;
+      const years = Math.max(1, now - start);
+      maxYears = Math.max(maxYears, years);
+      const cell = module.querySelector<HTMLElement>('.u-val');
+      if (cell) cell.textContent = `${years}y`;
+    });
+    const uptimeEl = document.querySelector<HTMLElement>('#certifications [data-uptime]');
+    if (uptimeEl && maxYears > 0) uptimeEl.textContent = `${maxYears}y+`;
+  };
+
+  document.addEventListener('astro:page-load', refreshCertificationYears);
+  refreshCertificationYears();
+</script>
