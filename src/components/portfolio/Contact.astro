@@ -5,6 +5,22 @@ import { profile } from '../../data/portfolio';
 
 // Pre-compute gutter line numbers (avoid Astro parser confusion with array+join in JSX)
 const gutterLines = Array.from({ length: 23 }, (_, i) => String(i + 1).padStart(2, '0')).join('\n');
+
+// Direct email delivery via Web3Forms — works on a static host (no backend).
+// This access key is a public form id (safe in client-side code per Web3Forms);
+// it only allows submitting to this form, and spam is handled by the honeypot +
+// Web3Forms. An env var can override it without code changes if ever needed.
+const accessKey =
+  import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '00db56fc-fe3d-475c-89f0-73616476d0e6';
+
+// EmailJS — enables the fully custom HTML email template designed in the
+// EmailJS dashboard (paste email-templates/contact-notification.html there).
+// All three values are public ids, safe in client-side code. Fill them below
+// (or via PUBLIC_EMAILJS_* env vars). Until all three are set, the form falls
+// back to Web3Forms above, so it always keeps working.
+const emailjsServiceId = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID ?? 'service_85wsp5l';
+const emailjsTemplateId = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID ?? 'template_qwwbeii';
+const emailjsPublicKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY ?? 'jT77mOiORLK-sbBbJ';
 ---
 
 <Section title="Correspondence" id="contact">
@@ -49,7 +65,14 @@ const gutterLines = Array.from({ length: 23 }, (_, i) => String(i + 1).padStart(
         </p>
         <p class="line"></p>
 
-        <form id="contact-form" novalidate>
+        <form
+          id="contact-form"
+          novalidate
+          data-access-key={accessKey}
+          data-emailjs-service={emailjsServiceId}
+          data-emailjs-template={emailjsTemplateId}
+          data-emailjs-key={emailjsPublicKey}
+        >
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <p class="line">
@@ -180,44 +203,146 @@ const gutterLines = Array.from({ length: 23 }, (_, i) => String(i + 1).padStart(
       if (error) error.textContent = message;
     };
 
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const buttonLabel = button?.querySelector('span');
+    const accessKey = form.dataset.accessKey || '';
+    const emailjs = {
+      service: form.dataset.emailjsService || '',
+      template: form.dataset.emailjsTemplate || '',
+      key: form.dataset.emailjsKey || '',
+    };
+    const emailjsReady = Boolean(emailjs.service && emailjs.template && emailjs.key);
+
+    type Fields = { name: string; email: string; subject: string; message: string };
+
+    const openMailClient = (fields: Fields) => {
+      const mailto = new URL('mailto:stescobedo.31@gmail.com');
+      mailto.searchParams.set('subject', `Portfolio dispatch: ${fields.subject}`);
+      mailto.searchParams.set(
+        'body',
+        `From: ${fields.name}\nEmail: ${fields.email}\nSubject: ${fields.subject}\n\n${fields.message}`,
+      );
+      window.location.href = mailto.toString();
+    };
+
+    // Preferred channel: EmailJS (renders the custom HTML template).
+    const sendViaEmailJS = async (fields: Fields) => {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: emailjs.service,
+          template_id: emailjs.template,
+          user_id: emailjs.key,
+          template_params: {
+            name: fields.name,
+            email: fields.email,
+            reply_to: fields.email,
+            from_name: fields.name,
+            subject: fields.subject,
+            message: fields.message,
+          },
+        }),
+      });
+      if (!response.ok) {
+        throw new Error(`EmailJS ${response.status} ${await response.text().catch(() => '')}`);
+      }
+    };
+
+    // Fallback channel: Web3Forms (default template) — already configured.
+    const sendViaWeb3Forms = async (fields: Fields) => {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio dispatch: ${fields.subject}`,
+          from_name: fields.name,
+          name: fields.name,
+          email: fields.email,
+          message: fields.message,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `Web3Forms HTTP ${response.status}`);
+      }
+    };
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const subject = String(data.get('subject') || '').trim();
-      const message = String(data.get('message') || '').trim();
+      const fields: Fields = {
+        name: String(data.get('name') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        subject: String(data.get('subject') || '').trim(),
+        message: String(data.get('message') || '').trim(),
+      };
+
+      // Honeypot — bots fill hidden fields; humans never see it.
+      if (String(data.get('_gotcha') || '').trim()) {
+        status.textContent = '// message sent ✓';
+        status.className = 'success';
+        form.reset();
+        return;
+      }
 
       ['name', 'email', 'subject', 'message'].forEach((field) => setError(field));
       status.textContent = '';
       status.className = '';
 
       let invalid = false;
-      if (!name) {
+      if (!fields.name) {
         setError('name', '// Required');
         invalid = true;
       }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!fields.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
         setError('email', '// Invalid email');
         invalid = true;
       }
-      if (!subject) {
+      if (!fields.subject) {
         setError('subject', '// Required');
         invalid = true;
       }
-      if (message.length < 10) {
+      if (fields.message.length < 10) {
         setError('message', '// At least 10 characters');
         invalid = true;
       }
       if (invalid) return;
 
-      const mailto = new URL('mailto:stescobedo.31@gmail.com');
-      mailto.searchParams.set('subject', `Portfolio dispatch: ${subject}`);
-      mailto.searchParams.set('body', `From: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`);
-      status.textContent = '// dispatch ready · opening client…';
-      status.className = 'success';
-      window.location.href = mailto.toString();
-      form.reset();
+      // No delivery channel configured → fall back to the mail client so the
+      // form is never a dead end.
+      if (!emailjsReady && !accessKey) {
+        console.warn('[contact] No EmailJS/Web3Forms config — opening mail client.');
+        status.textContent = '// endpoint not configured · opening mail client…';
+        status.className = '';
+        openMailClient(fields);
+        return;
+      }
+
+      const prevLabel = buttonLabel?.textContent ?? 'contact.run()';
+      if (button) button.disabled = true;
+      if (buttonLabel) buttonLabel.textContent = 'sending…';
+      status.textContent = '// dispatching…';
+      status.className = '';
+
+      try {
+        if (emailjsReady) {
+          await sendViaEmailJS(fields);
+        } else {
+          await sendViaWeb3Forms(fields);
+        }
+        status.textContent = "// message sent ✓ — I'll reply within 48h";
+        status.className = 'success';
+        form.reset();
+      } catch (error) {
+        console.error('[contact] send failed:', error);
+        status.textContent = '// couldn’t send — retry or email me directly below';
+        status.className = 'error';
+      } finally {
+        if (button) button.disabled = false;
+        if (buttonLabel) buttonLabel.textContent = prevLabel;
+      }
     });
   };
 
@@ -509,6 +634,10 @@ const gutterLines = Array.from({ length: 23 }, (_, i) => String(i + 1).padStart(
     color: rgb(110 231 183);
   }
 
+  #form-status.error {
+    color: rgb(252 165 165);
+  }
+
   /* INLINE EMAIL LINK */
   .email-inline {
     color: rgb(110 231 183);
@@ -671,6 +800,9 @@ const gutterLines = Array.from({ length: 23 }, (_, i) => String(i + 1).padStart(
   }
   :global(html:not(.dark)) #form-status.success {
     color: rgb(5 150 105);
+  }
+  :global(html:not(.dark)) #form-status.error {
+    color: rgb(190 18 60);
   }
   :global(html:not(.dark)) .email-inline {
     color: rgb(5 150 105);
