@@ -1,10 +1,13 @@
 [
   {
     "credential": "Full Stack and Cloud Architecture",
+    "credentialEs": "Arquitectura Full Stack y Cloud",
     "school": "Software Engineering Practice",
+    "schoolEs": "Práctica de Ingeniería de Software",
     "provider": "Udemy",
     "range": "2018 - Present",
     "detail": "Continuous engineering practice across backend systems, cloud workflows, security, and developer tooling.",
+    "detailEs": "Práctica continua de ingeniería en sistemas backend, flujos cloud, seguridad y herramientas para desarrolladores.",
     "focus": ["backend systems", "cloud workflows", "security", "developer tooling"]
   }
 ]

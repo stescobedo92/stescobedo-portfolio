@@ -1,9 +1,29 @@
+import catalogSnapshot from '../data/github-catalog.json';
+
 export type GitHubRepoMetadata = {
   repo: string;
   stars: number | null;
   commits: number | null;
   defaultBranch: string | null;
   release: string | null;
+  license: string | null;
+  languages: string[];
+};
+
+export type GitHubCatalogRepo = {
+  name: string;
+  fullName: string;
+  description: string;
+  htmlUrl: string;
+  homepage: string | null;
+  pushedAt: string;
+  isFork?: boolean;
+  stars: number;
+  commits: number | null;
+  defaultBranch: string | null;
+  release: string | null;
+  license: string | null;
+  primaryLanguage: string | null;
   languages: string[];
 };
 
@@ -21,6 +41,8 @@ export type GitHubPinnedRepo = GitHubOwnerRepo;
 export type GitHubUserProfile = {
   avatarUrl: string | null;
   bio: string | null;
+  publicRepos: number | null;
+  privateRepos: number;
   totalRepos: number | null;
 };
 
@@ -96,13 +118,60 @@ const getLanguages = async (repo: string) => {
     .map(([language]) => language);
 };
 
-const getAuthenticatedOwnedRepoCount = async (username: string) => {
-  const firstPage = await fetchJson<
-    {
-      full_name?: string;
-      owner?: { login?: string };
-    }[]
-  >('/user/repos?per_page=100&type=owner&sort=pushed&page=1');
+type OwnedRepoCounts = {
+  publicCount: number;
+  privateCount: number;
+  total: number;
+};
+
+const getGraphqlOwnedRepoCounts = async (username: string): Promise<OwnedRepoCounts | null> => {
+  const { data } = await fetchGraphql<{
+    viewer?: {
+      login?: string;
+      publicOwned?: { totalCount?: number };
+      privateOwned?: { totalCount?: number };
+    };
+  }>(
+    `query ViewerOwnedRepoCounts {
+      viewer {
+        login
+        publicOwned: repositories(ownerAffiliations: [OWNER], privacy: PUBLIC) {
+          totalCount
+        }
+        privateOwned: repositories(ownerAffiliations: [OWNER], privacy: PRIVATE) {
+          totalCount
+        }
+      }
+    }`,
+    {},
+  );
+
+  const viewer = data?.viewer;
+  if (viewer?.login?.toLowerCase() !== username.toLowerCase()) return null;
+
+  const publicCount = viewer.publicOwned?.totalCount;
+  const privateCount = viewer.privateOwned?.totalCount;
+  if (typeof publicCount !== 'number' || typeof privateCount !== 'number') return null;
+
+  return {
+    publicCount,
+    privateCount,
+    total: publicCount + privateCount,
+  };
+};
+
+const getAuthenticatedOwnedRepoCounts = async (
+  username: string,
+): Promise<OwnedRepoCounts | null> => {
+  type RepoPageItem = {
+    full_name?: string;
+    private?: boolean;
+    owner?: { login?: string };
+  };
+
+  const firstPage = await fetchJson<RepoPageItem[]>(
+    '/user/repos?per_page=100&type=owner&sort=pushed&page=1',
+  );
 
   if (!firstPage.response?.ok || !Array.isArray(firstPage.data)) return null;
 
@@ -111,56 +180,223 @@ const getAuthenticatedOwnedRepoCount = async (username: string) => {
     lastPage > 1
       ? await Promise.all(
           Array.from({ length: lastPage - 1 }, (_, index) =>
-            fetchJson<
-              {
-                full_name?: string;
-                owner?: { login?: string };
-              }[]
-            >(`/user/repos?per_page=100&type=owner&sort=pushed&page=${index + 2}`),
+            fetchJson<RepoPageItem[]>(
+              `/user/repos?per_page=100&type=owner&sort=pushed&page=${index + 2}`,
+            ),
           ),
         )
       : [];
 
-  return [firstPage, ...pages].reduce((total, page) => {
-    if (!Array.isArray(page.data)) return total;
-    return (
-      total +
-      page.data.filter((repo) => repo.owner?.login?.toLowerCase() === username.toLowerCase()).length
-    );
-  }, 0);
+  if (pages.some((page) => !page.response?.ok || !Array.isArray(page.data))) return null;
+
+  let publicCount = 0;
+  let privateCount = 0;
+  for (const page of [firstPage, ...pages]) {
+    for (const repo of page.data ?? []) {
+      if (repo.owner?.login?.toLowerCase() !== username.toLowerCase()) continue;
+      if (repo.private) privateCount += 1;
+      else publicCount += 1;
+    }
+  }
+
+  return {
+    publicCount,
+    privateCount,
+    total: publicCount + privateCount,
+  };
+};
+
+const getLatestReleaseOrTag = async (repo: string): Promise<string | null> => {
+  const { data: releases } = await fetchJson<{ tag_name?: string }[]>(
+    `/repos/${repo}/releases?per_page=1`,
+  );
+  if (Array.isArray(releases) && releases[0]?.tag_name) {
+    return releases[0].tag_name;
+  }
+
+  const { data: tags } = await fetchJson<{ name?: string }[]>(
+    `/repos/${repo}/tags?per_page=1`,
+  );
+  if (Array.isArray(tags) && tags[0]?.name) {
+    return tags[0].name;
+  }
+
+  return null;
+};
+
+const catalogList = catalogSnapshot as GitHubCatalogRepo[];
+const catalogByFullName = new Map(
+  catalogList.map((item) => [item.fullName.toLowerCase(), item]),
+);
+const ownerCatalogCache = new Map<string, Promise<GitHubCatalogRepo[]>>();
+
+export const getOwnerRepoCatalog = (username: string): Promise<GitHubCatalogRepo[]> => {
+  const cacheKey = username.toLowerCase();
+  const cached = ownerCatalogCache.get(cacheKey);
+  if (cached) return cached;
+
+  const task = (async () => {
+    const token = import.meta.env.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
+    if (!token) return catalogList;
+
+    const liveItems: GitHubCatalogRepo[] = [];
+    let cursor: string | null = null;
+    const query = `
+      query OwnerPublicCatalog($login: String!, $cursor: String) {
+        user(login: $login) {
+          repositories(
+            first: 25
+            after: $cursor
+            ownerAffiliations: [OWNER]
+            privacy: PUBLIC
+            orderBy: { field: PUSHED_AT, direction: DESC }
+          ) {
+            pageInfo { hasNextPage endCursor }
+            nodes {
+              name
+              nameWithOwner
+              description
+              url
+              homepageUrl
+              pushedAt
+              isFork
+              stargazerCount
+              primaryLanguage { name }
+              languages(first: 6, orderBy: { field: SIZE, direction: DESC }) { nodes { name } }
+              licenseInfo { spdxId }
+              latestRelease { tagName }
+              refs(refPrefix: "refs/tags/", first: 1, orderBy: { field: TAG_COMMIT_DATE, direction: DESC }) {
+                nodes { name }
+              }
+              defaultBranchRef {
+                name
+                target { ... on Commit { history { totalCount } } }
+              }
+            }
+          }
+        }
+      }
+    `;
+
+    for (let page = 0; page < 15; page += 1) {
+      const { data } = await fetchGraphql<{
+        user?: {
+          repositories?: {
+            pageInfo?: { hasNextPage?: boolean; endCursor?: string | null };
+            nodes?: {
+              name?: string;
+              nameWithOwner?: string;
+              description?: string | null;
+              url?: string;
+              homepageUrl?: string | null;
+              pushedAt?: string;
+              isFork?: boolean;
+              stargazerCount?: number;
+              primaryLanguage?: { name?: string } | null;
+              languages?: { nodes?: { name?: string }[] };
+              licenseInfo?: { spdxId?: string | null } | null;
+              latestRelease?: { tagName?: string } | null;
+              refs?: { nodes?: { name?: string }[] };
+              defaultBranchRef?: {
+                name?: string;
+                target?: { history?: { totalCount?: number } };
+              } | null;
+            }[];
+          };
+        };
+      }>(query, { login: username, cursor });
+
+      const conn = data?.user?.repositories;
+      const nodes = conn?.nodes;
+      if (!Array.isArray(nodes)) return catalogList;
+
+      for (const node of nodes) {
+        if (!node.name || !node.nameWithOwner || !node.url) continue;
+        const spdx = node.licenseInfo?.spdxId;
+        const license = spdx && spdx !== 'NOASSERTION' ? spdx : null;
+        const release = node.latestRelease?.tagName ?? node.refs?.nodes?.[0]?.name ?? null;
+        const languages = (node.languages?.nodes ?? [])
+          .map((l) => l?.name)
+          .filter((l): l is string => Boolean(l));
+        const primaryLanguage = node.primaryLanguage?.name ?? languages[0] ?? null;
+
+        liveItems.push({
+          name: node.name,
+          fullName: node.nameWithOwner,
+          description: node.description ?? 'A repository on GitHub.',
+          htmlUrl: node.url,
+          homepage: node.homepageUrl || null,
+          pushedAt: node.pushedAt ?? '',
+          isFork: Boolean(node.isFork),
+          stars: typeof node.stargazerCount === 'number' ? node.stargazerCount : 0,
+          commits:
+            typeof node.defaultBranchRef?.target?.history?.totalCount === 'number'
+              ? node.defaultBranchRef.target.history.totalCount
+              : null,
+          defaultBranch: node.defaultBranchRef?.name ?? null,
+          release,
+          license,
+          primaryLanguage,
+          languages: languages.length > 0 ? languages : primaryLanguage ? [primaryLanguage] : [],
+        });
+      }
+
+      if (!conn?.pageInfo?.hasNextPage || !conn.pageInfo.endCursor) break;
+      cursor = conn.pageInfo.endCursor;
+    }
+
+    if (liveItems.length > 0) {
+      liveItems.sort((a, b) => {
+        const forkDiff = Number(Boolean(a.isFork)) - Number(Boolean(b.isFork));
+        if (forkDiff !== 0) return forkDiff;
+        return String(b.pushedAt || '').localeCompare(String(a.pushedAt || ''));
+      });
+      return liveItems;
+    }
+    return catalogList;
+  })();
+
+  ownerCatalogCache.set(cacheKey, task);
+  return task;
 };
 
 export const getRepoMetadata = async (repo: string): Promise<GitHubRepoMetadata> => {
+  const snap = catalogByFullName.get(repo.toLowerCase());
   const fallback: GitHubRepoMetadata = {
     repo,
-    stars: null,
-    commits: null,
-    defaultBranch: null,
-    release: null,
-    languages: [],
+    stars: snap?.stars ?? null,
+    commits: snap?.commits ?? null,
+    defaultBranch: snap?.defaultBranch ?? null,
+    release: snap?.release ?? null,
+    license: snap?.license ?? null,
+    languages: snap?.languages ?? [],
   };
 
   const { data } = await fetchJson<{
     stargazers_count?: number;
     default_branch?: string;
+    license?: { spdx_id?: string | null } | null;
   }>(`/repos/${repo}`);
 
   if (!data) return fallback;
 
-  const defaultBranch = data.default_branch ?? null;
-  const [{ data: release }, commits, languages] = await Promise.all([
-    fetchJson<{ tag_name?: string }>(`/repos/${repo}/releases/latest`),
+  const defaultBranch = data.default_branch ?? snap?.defaultBranch ?? null;
+  const spdx = data.license?.spdx_id;
+  const license = spdx && spdx !== 'NOASSERTION' ? spdx : null;
+  const [release, commits, languages] = await Promise.all([
+    getLatestReleaseOrTag(repo),
     getCommitCount(repo, defaultBranch),
     getLanguages(repo),
   ]);
 
   return {
     repo,
-    stars: typeof data.stargazers_count === 'number' ? data.stargazers_count : null,
-    commits,
+    stars: typeof data.stargazers_count === 'number' ? data.stargazers_count : fallback.stars,
+    commits: commits ?? fallback.commits,
     defaultBranch,
-    release: release?.tag_name ?? null,
-    languages,
+    release: release ?? fallback.release,
+    license,
+    languages: languages.length > 0 ? languages : fallback.languages,
   };
 };
 
@@ -175,22 +411,40 @@ export const getOwnerReposMetadata = async (
   excludedRepos: string[],
   limit = 9,
 ): Promise<GitHubOwnerRepo[]> => {
-  const excluded = new Set(excludedRepos.map((repo) => repo.toLowerCase()));
-  const { data } = await fetchJson<
-    {
-      name?: string;
-      full_name?: string;
-      description?: string | null;
-      html_url?: string;
-      homepage?: string | null;
-      fork?: boolean;
-      private?: boolean;
-      language?: string | null;
-      owner?: { login?: string };
-    }[]
-  >(`/users/${encodeURIComponent(owner)}/repos?per_page=100&sort=pushed&type=owner`);
+  type PublicOwnerRepoItem = {
+    name?: string;
+    full_name?: string;
+    description?: string | null;
+    html_url?: string;
+    homepage?: string | null;
+    fork?: boolean;
+    private?: boolean;
+    language?: string | null;
+    owner?: { login?: string };
+  };
 
-  if (!Array.isArray(data)) return [];
+  const excluded = new Set(excludedRepos.map((repo) => repo.toLowerCase()));
+  const firstPage = await fetchJson<PublicOwnerRepoItem[]>(
+    `/users/${encodeURIComponent(owner)}/repos?per_page=100&sort=pushed&type=owner&page=1`,
+  );
+
+  if (!firstPage.response?.ok || !Array.isArray(firstPage.data)) return [];
+
+  const lastPage = Math.min(parseLastPage(firstPage.response.headers.get('link')) ?? 1, 10);
+  const restPages =
+    lastPage > 1
+      ? await Promise.all(
+          Array.from({ length: lastPage - 1 }, (_, index) =>
+            fetchJson<PublicOwnerRepoItem[]>(
+              `/users/${encodeURIComponent(owner)}/repos?per_page=100&sort=pushed&type=owner&page=${index + 2}`,
+            ),
+          ),
+        )
+      : [];
+
+  const data = [firstPage, ...restPages].flatMap((page) =>
+    Array.isArray(page.data) ? page.data : [],
+  );
 
   const repos = data
     .filter((repo) => {
@@ -317,6 +571,7 @@ export const getPinnedReposMetadata = async (
           commits: await getCommitCount(fullName, defaultBranch),
           defaultBranch,
           release: node.latestRelease?.tagName ?? null,
+          license: null,
           languages: languages.length > 0 ? languages : node.primaryLanguage?.name ? [node.primaryLanguage.name] : [],
         };
         return {
@@ -338,17 +593,31 @@ export const getUserProfile = (
   username: string,
   options: { knownPrivateRepos?: number; totalReposFallback?: number } = {},
 ): Promise<GitHubUserProfile> => {
-  const cached = profileCache.get(
-    `${username}:${options.knownPrivateRepos ?? 0}:${options.totalReposFallback ?? 0}`,
-  );
+  const cacheKey = `${username}:${options.knownPrivateRepos ?? 0}:${options.totalReposFallback ?? 0}`;
+  const cached = profileCache.get(cacheKey);
   if (cached) return cached;
 
   const profile = (async () => {
-    const { data: publicData } = await fetchJson<{
-      avatar_url?: string;
-      bio?: string | null;
-      public_repos?: number;
-    }>(`/users/${encodeURIComponent(username)}`);
+    const [{ data: publicData }, graphqlCounts] = await Promise.all([
+      fetchJson<{
+        avatar_url?: string;
+        bio?: string | null;
+        public_repos?: number;
+      }>(`/users/${encodeURIComponent(username)}`),
+      getGraphqlOwnedRepoCounts(username),
+    ]);
+
+    const knownPrivate = options.knownPrivateRepos ?? 0;
+
+    if (graphqlCounts) {
+      return {
+        avatarUrl: publicData?.avatar_url ?? null,
+        bio: publicData?.bio ?? null,
+        publicRepos: graphqlCounts.publicCount,
+        privateRepos: graphqlCounts.privateCount,
+        totalRepos: graphqlCounts.total,
+      };
+    }
 
     const { data: authenticatedData } = await fetchJson<{
       login?: string;
@@ -357,31 +626,49 @@ export const getUserProfile = (
       total_private_repos?: number;
     }>('/user');
 
-    const authenticatedRepoCount =
-      authenticatedData?.login?.toLowerCase() === username.toLowerCase()
-        ? await getAuthenticatedOwnedRepoCount(username)
-        : null;
-    const privateRepos =
-      authenticatedData?.login?.toLowerCase() === username.toLowerCase()
-        ? authenticatedData.owned_private_repos ?? authenticatedData.total_private_repos ?? 0
-        : 0;
-    const publicRepos =
-      authenticatedData?.login?.toLowerCase() === username.toLowerCase()
-        ? authenticatedData.public_repos
-        : publicData?.public_repos;
+    const isAuthenticatedOwner = authenticatedData?.login?.toLowerCase() === username.toLowerCase();
+    const authenticatedCounts = isAuthenticatedOwner
+      ? await getAuthenticatedOwnedRepoCounts(username)
+      : null;
 
+    if (authenticatedCounts) {
+      return {
+        avatarUrl: publicData?.avatar_url ?? null,
+        bio: publicData?.bio ?? null,
+        publicRepos: authenticatedCounts.publicCount,
+        privateRepos: authenticatedCounts.privateCount,
+        totalRepos: authenticatedCounts.total,
+      };
+    }
+
+    const publicReposFromApi = isAuthenticatedOwner
+      ? authenticatedData?.public_repos
+      : publicData?.public_repos;
+
+    if (typeof publicReposFromApi === 'number') {
+      const authPrivate = isAuthenticatedOwner
+        ? authenticatedData?.owned_private_repos ?? authenticatedData?.total_private_repos ?? 0
+        : 0;
+      const privateRepos = Math.max(authPrivate, knownPrivate);
+      return {
+        avatarUrl: publicData?.avatar_url ?? null,
+        bio: publicData?.bio ?? null,
+        publicRepos: publicReposFromApi,
+        privateRepos,
+        totalRepos: publicReposFromApi + privateRepos,
+      };
+    }
+
+    const totalRepos = options.totalReposFallback ?? null;
     return {
       avatarUrl: publicData?.avatar_url ?? null,
       bio: publicData?.bio ?? null,
-      totalRepos:
-        typeof authenticatedRepoCount === 'number'
-          ? authenticatedRepoCount
-          : typeof publicRepos === 'number'
-            ? publicRepos + Math.max(privateRepos, options.knownPrivateRepos ?? 0)
-            : options.totalReposFallback ?? null,
+      publicRepos: typeof totalRepos === 'number' ? Math.max(0, totalRepos - knownPrivate) : null,
+      privateRepos: knownPrivate,
+      totalRepos,
     };
   })();
 
-  profileCache.set(`${username}:${options.knownPrivateRepos ?? 0}:${options.totalReposFallback ?? 0}`, profile);
+  profileCache.set(cacheKey, profile);
   return profile;
 };

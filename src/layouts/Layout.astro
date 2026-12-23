@@ -5,19 +5,60 @@ import '@fontsource/poppins/700.css';
 import '../styles/global.css';
 import LanguageToggle from '../components/LanguageToggle.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import BackToTop from '../components/portfolio/BackToTop.astro';
 import Icon from '../components/portfolio/Icon.astro';
 import SideRails from '../components/portfolio/SideRails.astro';
-import { profile } from '../data/portfolio';
+import { profile, primarySkills } from '../data/portfolio';
 
 interface Props {
 	title: string;
+	description?: string;
 }
 
-const { title } = Astro.props;
+const {
+	title,
+	description = 'Sergio Triana Escobedo — Full Stack & Backend Software Engineer with 8+ years building reliable .NET, Rust, cloud-native services, and developer tooling.',
+} = Astro.props;
 const rawBase = import.meta.env.BASE_URL || '/';
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
+
+const siteOrigin = Astro.site ? Astro.site.origin : profile.website;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL(withBase('og-card.png'), siteOrigin).toString();
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Person',
+			name: profile.name,
+			alternateName: profile.githubUsername,
+			jobTitle: 'Full Stack & Backend Software Engineer',
+			url: profile.website,
+			image: ogImageUrl,
+			email: `mailto:${profile.email}`,
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Cuernavaca',
+				addressCountry: 'MX',
+			},
+			sameAs: profile.socials.map((s) => s.url),
+			knowsAbout: primarySkills.map((s) => s.name),
+		},
+		{
+			'@type': 'ProfilePage',
+			name: title,
+			url: canonicalUrl,
+			description,
+			mainEntity: {
+				'@type': 'Person',
+				name: profile.name,
+			},
+		},
+	],
+};
 
 // Favicon mirrors the same GitHub avatar used in About / Hero so updating
 // the GitHub profile picture instantly refreshes both surfaces.
@@ -30,29 +71,41 @@ const ghAvatar = (size: number) => `https://github.com/${profile.githubUsername}
 <html lang="en" class="dark">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Blog personal" />
+		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="stescobedo · Software Engineering" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
 		<link rel="icon" type="image/png" sizes="32x32" href={ghAvatar(64)} />
 		<link rel="icon" type="image/png" sizes="192x192" href={ghAvatar(192)} />
 		<link rel="apple-touch-icon" sizes="180x180" href={ghAvatar(180)} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 		<script is:inline>
-			const pageLanguage = 'en';
-			document.documentElement.lang = pageLanguage;
-			document.documentElement.dataset.lang = pageLanguage;
-			// Dark is the default theme; only an explicit user choice of "light"
-			// (saved by the theme toggle) opts out. The OS colour-scheme no longer
-			// forces light mode on first visit. Storage access is wrapped so a
-			// browser that blocks localStorage can't crash the inline script.
+			// Dark is the default theme; language defaults to EN and persists user choice.
 			try {
-				localStorage.setItem('language', pageLanguage);
+				const savedLang = localStorage.getItem('language') === 'es' ? 'es' : 'en';
+				document.documentElement.lang = savedLang;
+				document.documentElement.dataset.lang = savedLang;
 				if (localStorage.theme === 'light') {
 					document.documentElement.classList.remove('dark');
 				} else {
 					document.documentElement.classList.add('dark');
 				}
 			} catch (_) {
+				document.documentElement.lang = 'en';
+				document.documentElement.dataset.lang = 'en';
 				document.documentElement.classList.add('dark');
 			}
 		</script>
@@ -79,6 +132,16 @@ const ghAvatar = (size: number) => `https://github.com/${profile.githubUsername}
 					<a class="nav-link" href={`${withBase('')}#projects`} data-section="projects"><span class="num">03</span><span data-i18n="nav.work">Work</span></a>
 					<a class="nav-link" href={`${withBase('')}#contact`} data-section="contact"><span class="num">04</span><span data-i18n="nav.contact">Contact</span></a>
 					<a class="nav-link" href={withBase('blog')} data-section="blog"><span class="num">05</span><span data-i18n="nav.blog">Blog</span></a>
+					<a class="nav-link" href={withBase('resume')} data-section="resume"><span class="num">06</span><span data-i18n="nav.resume">CV</span></a>
+					<button
+						type="button"
+						class="nav-link nav-cmdk-btn"
+						data-open-cmdk
+						aria-label="Open command palette (Ctrl+K)"
+						title="Command palette (Ctrl+K)"
+					>
+						<span class="num">07</span><span>⌘K</span>
+					</button>
 				</div>
 
 				<div class="nav-aside">
@@ -98,6 +161,10 @@ const ghAvatar = (size: number) => `https://github.com/${profile.githubUsername}
 				<a class="m-link" href={`${withBase('')}#projects`}><span class="num">03</span><span data-i18n="nav.work">Work</span></a>
 				<a class="m-link" href={`${withBase('')}#contact`}><span class="num">04</span><span data-i18n="nav.contact">Contact</span></a>
 				<a class="m-link" href={withBase('blog')}><span class="num">05</span><span data-i18n="nav.blog">Blog</span></a>
+				<a class="m-link" href={withBase('resume')}><span class="num">06</span><span data-i18n="nav.resume">CV</span></a>
+				<button type="button" class="m-link nav-cmdk-mobile" data-open-cmdk aria-label="Open command palette">
+					<span class="num">07</span><span>⌘K</span>
+				</button>
 				<div class="m-aside">
 					<LanguageToggle />
 					<ThemeToggle />
@@ -133,6 +200,7 @@ const ghAvatar = (size: number) => `https://github.com/${profile.githubUsername}
 			</div>
 		</footer>
 		<BackToTop />
+		<CommandPalette />
 		<script is:inline>
 			(() => {
 				const initializeShell = () => {
@@ -213,8 +281,11 @@ const ghAvatar = (size: number) => `https://github.com/${profile.githubUsername}
 							if (s) linkBySection.set(s, l);
 						});
 						const isOnBlog = window.location.pathname.includes('/blog');
+						const isOnResume = window.location.pathname.includes('/resume');
 						if (isOnBlog) {
 							setActive(linkBySection.get('blog') || null);
+						} else if (isOnResume) {
+							setActive(linkBySection.get('resume') || null);
 						} else if (sections.length > 0 && 'IntersectionObserver' in window) {
 							const observer = new IntersectionObserver((entries) => {
 								const visible = entries
@@ -525,6 +596,18 @@ const ghAvatar = (size: number) => `https://github.com/${profile.githubUsername}
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
+	}
+
+	.nav-cmdk-btn,
+	.nav-cmdk-mobile {
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.nav-cmdk-mobile {
+		width: 100%;
+		text-align: left;
 	}
 
 	/* MOBILE MENU BUTTON */

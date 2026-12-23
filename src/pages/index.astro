@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Hero from '../components/portfolio/Hero.astro';
 import Experience from '../components/portfolio/Experience.astro';
 import Projects from '../components/portfolio/Projects.astro';
+import ArchitectureCases from '../components/portfolio/ArchitectureCases.astro';
 import Education from '../components/portfolio/Education.astro';
 import Skills from '../components/portfolio/Skills.astro';
 import PostsPreview from '../components/portfolio/PostsPreview.astro';
@@ -21,6 +22,7 @@ const posts = (await getCollection('blog'))
 	<Hero />
 	<Experience />
 	<Projects />
+	<ArchitectureCases />
 	<Education />
 	<Skills />
 	<PostsPreview posts={posts} />

@@ -1,0 +1,730 @@
+---
+import { profile } from '../data/portfolio';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
+---
+
+<div
+  class="cmdk-backdrop"
+  id="cmdk-backdrop"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command palette"
+  data-base={base}
+  data-email={profile.email}
+  data-github={`https://github.com/${profile.githubUsername}`}
+  data-linkedin={profile.socials.find((s) => s.network === 'LinkedIn')?.url ?? ''}
+  data-stackoverflow={profile.socials.find((s) => s.network === 'StackOverflow')?.url ?? ''}
+>
+  <div class="cmdk-modal">
+    <div class="cmdk-head">
+      <span class="cmdk-prompt" aria-hidden="true">❯</span>
+      <input
+        id="cmdk-input"
+        class="cmdk-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Type a command or search..."
+        data-i18n-placeholder="cmdk.placeholder"
+      />
+      <kbd class="cmdk-esc">ESC</kbd>
+    </div>
+
+    <div class="cmdk-status" id="cmdk-status" aria-live="polite" hidden></div>
+
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+
+    <footer class="cmdk-foot" aria-hidden="true">
+      <span class="cmdk-hint"><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="cmdk.navigate">navigate</span></span>
+      <span class="cmdk-hint"><kbd>↵</kbd> <span data-i18n="cmdk.select">run</span></span>
+      <span class="cmdk-hint"><kbd>Ctrl</kbd>+<kbd>K</kbd> <span data-i18n="cmdk.toggle">toggle</span></span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  type CmdItem = {
+    id: string;
+    group: string;
+    groupEs: string;
+    title: string;
+    titleEs: string;
+    hint?: string;
+    keywords: string;
+    icon: string;
+    run: () => void | Promise<void>;
+  };
+
+  const initializeCommandPalette = () => {
+    const backdrop = document.getElementById('cmdk-backdrop') as HTMLElement | null;
+    const input = document.getElementById('cmdk-input') as HTMLInputElement | null;
+    const list = document.getElementById('cmdk-list') as HTMLElement | null;
+    const status = document.getElementById('cmdk-status') as HTMLElement | null;
+    if (!backdrop || !input || !list || backdrop.dataset.ready === 'true') return;
+    backdrop.dataset.ready = 'true';
+
+    const base = backdrop.dataset.base || '/';
+    const email = backdrop.dataset.email || '';
+    const githubUrl = backdrop.dataset.github || '';
+    const linkedinUrl = backdrop.dataset.linkedin || '';
+    const stackoverflowUrl = backdrop.dataset.stackoverflow || '';
+    const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
+    const isEs = () => document.documentElement.dataset.lang === 'es';
+
+    const navigateHomeHash = (hash: string) => {
+      const target = document.getElementById(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', `#${hash}`);
+      } else {
+        window.location.href = `${withBase('')}#${hash}`;
+      }
+    };
+
+    const showStatus = (msg: string) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.hidden = false;
+      window.setTimeout(() => {
+        status.hidden = true;
+      }, 2000);
+    };
+
+    const filterProjectsBy = (langKey: string) => {
+      const target = document.getElementById('projects');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.dispatchEvent(new CustomEvent('portfolio:filter-projects', { detail: { lang: langKey } }));
+      } else {
+        window.location.href = `${withBase('')}#projects`;
+      }
+    };
+
+    const triggerDownload = (filename: string) => {
+      const a = document.createElement('a');
+      a.href = withBase(filename);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+
+    const commands: CmdItem[] = [
+      {
+        id: 'open-resume',
+        group: 'Resume & Contact',
+        groupEs: 'CV y Contacto',
+        title: 'Open Interactive Resume / CV',
+        titleEs: 'Abrir CV / Currículum Interactivo',
+        hint: '/resume',
+        keywords: 'cv resume curriculum ats print view',
+        icon: '▤',
+        run: () => { window.location.href = withBase('resume'); },
+      },
+      {
+        id: 'download-pdf',
+        group: 'Resume & Contact',
+        groupEs: 'CV y Contacto',
+        title: 'Download CV PDF (English)',
+        titleEs: 'Descargar CV en PDF (Español)',
+        hint: 'PDF ↓',
+        keywords: 'download descargar pdf cv resume file',
+        icon: '↓',
+        run: () => {
+          triggerDownload(isEs() ? 'Sergio_Triana_Escobedo_CV_ES.pdf' : 'Sergio_Triana_Escobedo_CV.pdf');
+          showStatus(isEs() ? '✓ Descargando CV en PDF...' : '✓ Downloading Resume PDF...');
+        },
+      },
+      {
+        id: 'copy-email',
+        group: 'Resume & Contact',
+        groupEs: 'CV y Contacto',
+        title: `Copy Email (${email})`,
+        titleEs: `Copiar correo (${email})`,
+        hint: 'clipboard',
+        keywords: 'email mail contact correo copiar hire',
+        icon: '⎘',
+        run: async () => {
+          try {
+            await navigator.clipboard.writeText(email);
+            showStatus(isEs() ? `✓ Correo copiado: ${email}` : `✓ Copied email: ${email}`);
+          } catch {
+            window.location.href = `mailto:${email}`;
+          }
+        },
+      },
+      {
+        id: 'filter-rust',
+        group: 'Filter Projects',
+        groupEs: 'Filtrar Proyectos',
+        title: 'Filter workspace.toml: Rust',
+        titleEs: 'Filtrar workspace.toml: Rust',
+        hint: 'Rust',
+        keywords: 'projects proyectos rust cargo cli crates',
+        icon: '◆',
+        run: () => filterProjectsBy('rust'),
+      },
+      {
+        id: 'filter-dotnet',
+        group: 'Filter Projects',
+        groupEs: 'Filtrar Proyectos',
+        title: 'Filter workspace.toml: C# / .NET',
+        titleEs: 'Filtrar workspace.toml: C# / .NET',
+        hint: '.NET',
+        keywords: 'projects proyectos c# csharp dotnet .net backend',
+        icon: '◈',
+        run: () => filterProjectsBy('c#'),
+      },
+      {
+        id: 'filter-go',
+        group: 'Filter Projects',
+        groupEs: 'Filtrar Proyectos',
+        title: 'Filter workspace.toml: Go',
+        titleEs: 'Filtrar workspace.toml: Go',
+        hint: 'Go',
+        keywords: 'projects proyectos go golang',
+        icon: '◎',
+        run: () => filterProjectsBy('go'),
+      },
+      {
+        id: 'filter-cpp',
+        group: 'Filter Projects',
+        groupEs: 'Filtrar Proyectos',
+        title: 'Filter workspace.toml: C++',
+        titleEs: 'Filtrar workspace.toml: C++',
+        hint: 'C++',
+        keywords: 'projects proyectos cpp c++ native',
+        icon: '▣',
+        run: () => filterProjectsBy('c++'),
+      },
+      {
+        id: 'nav-experience',
+        group: 'Navigate',
+        groupEs: 'Navegar',
+        title: 'Go to Work Experience',
+        titleEs: 'Ir a Experiencia Laboral',
+        hint: '#experience',
+        keywords: 'experience experiencia apex peraton career work',
+        icon: '→',
+        run: () => navigateHomeHash('experience'),
+      },
+      {
+        id: 'nav-projects',
+        group: 'Navigate',
+        groupEs: 'Navegar',
+        title: 'Go to Projects (workspace.toml)',
+        titleEs: 'Ir a Proyectos (workspace.toml)',
+        hint: '#projects',
+        keywords: 'projects work repos github workspace',
+        icon: '→',
+        run: () => navigateHomeHash('projects'),
+      },
+      {
+        id: 'nav-architecture',
+        group: 'Navigate',
+        groupEs: 'Navegar',
+        title: 'Go to System Architecture Blueprints',
+        titleEs: 'Ir a Arquitectura de Sistemas',
+        hint: '#architecture',
+        keywords: 'architecture blueprints design cloud distributed',
+        icon: '→',
+        run: () => navigateHomeHash('architecture'),
+      },
+      {
+        id: 'nav-skills',
+        group: 'Navigate',
+        groupEs: 'Navegar',
+        title: 'Go to Technical Stack',
+        titleEs: 'Ir a Stack Tecnológico',
+        hint: '#skills',
+        keywords: 'skills stack tech tools',
+        icon: '→',
+        run: () => navigateHomeHash('skills'),
+      },
+      {
+        id: 'nav-contact',
+        group: 'Navigate',
+        groupEs: 'Navegar',
+        title: 'Go to Contact Form',
+        titleEs: 'Ir a Contacto',
+        hint: '#contact',
+        keywords: 'contact correspondence message inbox',
+        icon: '→',
+        run: () => navigateHomeHash('contact'),
+      },
+      {
+        id: 'nav-blog',
+        group: 'Navigate',
+        groupEs: 'Navegar',
+        title: 'Open Technical Blog',
+        titleEs: 'Abrir Blog Técnico',
+        hint: '/blog',
+        keywords: 'blog articles posts writing',
+        icon: '→',
+        run: () => { window.location.href = withBase('blog'); },
+      },
+      {
+        id: 'toggle-lang',
+        group: 'Preferences & Profiles',
+        groupEs: 'Preferencias y Perfiles',
+        title: 'Switch Language (EN / ES)',
+        titleEs: 'Cambiar Idioma (EN / ES)',
+        hint: 'EN / ES',
+        keywords: 'language idioma english spanish espanol',
+        icon: '⇄',
+        run: () => {
+          window.dispatchEvent(new CustomEvent('portfolio:toggle-lang'));
+        },
+      },
+      {
+        id: 'toggle-theme',
+        group: 'Preferences & Profiles',
+        groupEs: 'Preferencias y Perfiles',
+        title: 'Toggle Dark / Light Theme',
+        titleEs: 'Cambiar Tema Oscuro / Claro',
+        hint: 'theme',
+        keywords: 'theme dark light mode claro oscuro',
+        icon: '◐',
+        run: () => {
+          const html = document.documentElement;
+          html.classList.toggle('dark');
+          try {
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+          } catch {
+            /* ignore */
+          }
+        },
+      },
+      {
+        id: 'open-github',
+        group: 'Preferences & Profiles',
+        groupEs: 'Preferencias y Perfiles',
+        title: 'Open GitHub Profile (@stescobedo92)',
+        titleEs: 'Abrir Perfil de GitHub (@stescobedo92)',
+        hint: '↗',
+        keywords: 'github repos code profile',
+        icon: '↗',
+        run: () => { if (githubUrl) window.open(githubUrl, '_blank', 'noopener,noreferrer'); },
+      },
+      {
+        id: 'open-linkedin',
+        group: 'Preferences & Profiles',
+        groupEs: 'Preferencias y Perfiles',
+        title: 'Open LinkedIn Profile',
+        titleEs: 'Abrir Perfil de LinkedIn',
+        hint: '↗',
+        keywords: 'linkedin social profile recruiter',
+        icon: '↗',
+        run: () => { if (linkedinUrl) window.open(linkedinUrl, '_blank', 'noopener,noreferrer'); },
+      },
+      {
+        id: 'open-so',
+        group: 'Preferences & Profiles',
+        groupEs: 'Preferencias y Perfiles',
+        title: 'Open Stack Overflow Profile',
+        titleEs: 'Abrir Perfil de Stack Overflow',
+        hint: '↗',
+        keywords: 'stackoverflow community profile',
+        icon: '↗',
+        run: () => { if (stackoverflowUrl) window.open(stackoverflowUrl, '_blank', 'noopener,noreferrer'); },
+      },
+    ];
+
+    let filtered: CmdItem[] = [...commands];
+    let activeIdx = 0;
+
+    const findScope = (el: Element): string | null => {
+      for (const attr of Array.from(el.attributes)) {
+        if (attr.name.startsWith('data-astro-cid')) return attr.name;
+      }
+      return null;
+    };
+    const scope = findScope(list);
+    const applyScope = (el: Element) => {
+      if (scope) el.setAttribute(scope, '');
+    };
+
+    const renderList = () => {
+      const q = input.value.trim().toLowerCase();
+      const es = isEs();
+      filtered = commands.filter((cmd) => {
+        if (!q) return true;
+        const hay = `${cmd.title} ${cmd.titleEs} ${cmd.group} ${cmd.groupEs} ${cmd.keywords}`.toLowerCase();
+        return hay.includes(q);
+      });
+      activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+
+      list.replaceChildren();
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'cmdk-empty';
+        applyScope(empty);
+        empty.textContent = es ? 'Sin comandos que coincidan.' : 'No matching commands.';
+        list.appendChild(empty);
+        return;
+      }
+
+      let lastGroup = '';
+      filtered.forEach((cmd, idx) => {
+        const grp = es ? cmd.groupEs : cmd.group;
+        if (grp !== lastGroup) {
+          lastGroup = grp;
+          const label = document.createElement('div');
+          label.className = 'cmdk-group';
+          applyScope(label);
+          label.textContent = grp;
+          list.appendChild(label);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cmdk-item ${idx === activeIdx ? 'is-selected' : ''}`;
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
+        btn.dataset.cmdIndex = String(idx);
+        applyScope(btn);
+
+        const icon = document.createElement('span');
+        icon.className = 'cmdk-icon';
+        icon.textContent = cmd.icon;
+        applyScope(icon);
+
+        const title = document.createElement('span');
+        title.className = 'cmdk-title';
+        title.textContent = es ? cmd.titleEs : cmd.title;
+        applyScope(title);
+
+        btn.append(icon, title);
+
+        if (cmd.hint) {
+          const hint = document.createElement('span');
+          hint.className = 'cmdk-item-hint';
+          hint.textContent = cmd.hint;
+          applyScope(hint);
+          btn.appendChild(hint);
+        }
+
+        btn.addEventListener('mouseenter', () => {
+          activeIdx = idx;
+          updateSelection();
+        });
+        btn.addEventListener('click', () => executeIndex(idx));
+        list.appendChild(btn);
+      });
+    };
+
+    const updateSelection = () => {
+      list.querySelectorAll<HTMLButtonElement>('.cmdk-item').forEach((btn) => {
+        const selected = Number(btn.dataset.cmdIndex) === activeIdx;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        if (selected) btn.scrollIntoView({ block: 'nearest' });
+      });
+    };
+
+    const close = () => {
+      backdrop.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    const open = () => {
+      backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      input.value = '';
+      activeIdx = 0;
+      renderList();
+      window.requestAnimationFrame(() => input.focus());
+    };
+
+    const executeIndex = (idx: number) => {
+      const cmd = filtered[idx];
+      if (!cmd) return;
+      const keepOpen = cmd.id === 'copy-email' || cmd.id === 'download-pdf' || cmd.id === 'toggle-lang' || cmd.id === 'toggle-theme';
+      void Promise.resolve(cmd.run()).then(() => {
+        if (keepOpen) {
+          renderList();
+        } else {
+          close();
+        }
+      });
+    };
+
+    input.addEventListener('input', () => {
+      activeIdx = 0;
+      renderList();
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filtered.length > 0) {
+          activeIdx = (activeIdx + 1) % filtered.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filtered.length > 0) {
+          activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        executeIndex(activeIdx);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      }
+    });
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) close();
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-open-cmdk]').forEach((trigger) => {
+      if (trigger.dataset.cmdkBound === 'true') return;
+      trigger.dataset.cmdkBound = 'true';
+      trigger.addEventListener('click', () => open());
+    });
+
+    if (!(window as any).__cmdkGlobalBound) {
+      (window as any).__cmdkGlobalBound = true;
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const el = document.getElementById('cmdk-backdrop');
+          if (!el) return;
+          if (el.hidden) open();
+          else close();
+        } else if (e.key === 'Escape' && !backdrop.hidden) {
+          close();
+        }
+      });
+
+      window.addEventListener('portfolio:lang-change', () => {
+        if (!backdrop.hidden) renderList();
+      });
+    }
+  };
+
+  document.addEventListener('astro:page-load', initializeCommandPalette);
+  initializeCommandPalette();
+</script>
+
+<style>
+  .cmdk-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(4rem, 12vh, 8rem) 1rem 2rem;
+    background: rgba(7, 13, 28, 0.72);
+    backdrop-filter: blur(8px);
+  }
+
+  .cmdk-backdrop[hidden] {
+    display: none;
+  }
+
+  .cmdk-modal {
+    width: min(100%, 580px);
+    border: 1px solid rgba(110, 231, 183, 0.28);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(24, 34, 62, 0.96), rgba(13, 21, 40, 0.98));
+    box-shadow: 0 32px 90px rgba(4, 10, 26, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .cmdk-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .cmdk-prompt {
+    color: rgb(110 231 183);
+    font-weight: 700;
+  }
+
+  .cmdk-input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: rgb(248 250 252);
+    font-family: inherit;
+    font-size: 0.88rem;
+    outline: none;
+  }
+
+  .cmdk-input::placeholder {
+    color: rgba(148, 163, 184, 0.7);
+  }
+
+  .cmdk-esc {
+    padding: 0.16rem 0.45rem;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(11, 18, 36, 0.65);
+    color: rgb(148 163 184);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .cmdk-status {
+    padding: 0.5rem 1.1rem;
+    background: rgba(16, 185, 129, 0.14);
+    border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+    color: rgb(110 231 183);
+    font-size: 0.74rem;
+  }
+
+  .cmdk-list {
+    max-height: min(56vh, 380px);
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .cmdk-group {
+    padding: 0.55rem 0.65rem 0.25rem;
+    color: rgba(110, 231, 183, 0.65);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .cmdk-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.62rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: rgb(226 232 240);
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .cmdk-item.is-selected,
+  .cmdk-item:hover {
+    background: rgba(110, 231, 183, 0.1);
+    border-color: rgba(110, 231, 183, 0.3);
+    color: rgb(248 250 252);
+  }
+
+  .cmdk-icon {
+    width: 1.2rem;
+    text-align: center;
+    color: rgb(110 231 183);
+    flex-shrink: 0;
+  }
+
+  .cmdk-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cmdk-item-hint {
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: rgb(148 163 184);
+    font-size: 0.64rem;
+    flex-shrink: 0;
+  }
+
+  .cmdk-empty {
+    margin: 0;
+    padding: 1.4rem;
+    text-align: center;
+    color: rgb(148 163 184);
+    font-size: 0.78rem;
+  }
+
+  .cmdk-foot {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.6rem 1.1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    background: rgba(9, 15, 30, 0.75);
+    color: rgb(148 163 184);
+    font-size: 0.64rem;
+  }
+
+  .cmdk-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .cmdk-foot kbd {
+    padding: 0.1rem 0.36rem;
+    border-radius: 4px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(18, 26, 48, 0.75);
+    color: rgb(203 213 225);
+    font-family: inherit;
+    font-size: 0.6rem;
+  }
+
+  /* Light mode */
+  :global(html:not(.dark)) .cmdk-backdrop {
+    background: rgba(15, 23, 42, 0.45);
+  }
+  :global(html:not(.dark)) .cmdk-modal {
+    background: rgb(255 255 255);
+    border-color: rgb(203 213 225);
+    box-shadow: 0 28px 80px rgba(15, 23, 42, 0.2);
+  }
+  :global(html:not(.dark)) .cmdk-head { border-bottom-color: rgb(226 232 240); }
+  :global(html:not(.dark)) .cmdk-prompt,
+  :global(html:not(.dark)) .cmdk-group,
+  :global(html:not(.dark)) .cmdk-icon { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .cmdk-input { color: rgb(15 23 42); }
+  :global(html:not(.dark)) .cmdk-esc {
+    background: rgb(248 250 252);
+    border-color: rgb(226 232 240);
+    color: rgb(100 116 139);
+  }
+  :global(html:not(.dark)) .cmdk-item { color: rgb(51 65 85); }
+  :global(html:not(.dark)) .cmdk-item.is-selected,
+  :global(html:not(.dark)) .cmdk-item:hover {
+    background: rgb(236 253 245);
+    border-color: rgb(167 243 208);
+    color: rgb(15 23 42);
+  }
+  :global(html:not(.dark)) .cmdk-item-hint {
+    border-color: rgb(226 232 240);
+    color: rgb(100 116 139);
+  }
+  :global(html:not(.dark)) .cmdk-foot {
+    background: rgb(248 250 252);
+    border-top-color: rgb(226 232 240);
+    color: rgb(100 116 139);
+  }
+  :global(html:not(.dark)) .cmdk-foot kbd {
+    background: rgb(255 255 255);
+    border-color: rgb(203 213 225);
+    color: rgb(51 65 85);
+  }
+</style>

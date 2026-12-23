@@ -1,0 +1,592 @@
+---
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import { architectureCases } from '../../data/portfolio';
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+---
+
+<Section title="System Architecture" titleKey="sections.architecture" id="architecture">
+  <p class="arch-eyebrow">
+    <span class="dash" aria-hidden="true"></span>
+    <span data-i18n="arch.eyebrow">arch.blueprint · system design case studies</span>
+    <span class="dash" aria-hidden="true"></span>
+  </p>
+
+  <div class="arch-shell" data-arch-shell>
+    <!-- Blueprint Tabs (6 architecture domains) -->
+    <div class="arch-tabs" role="tablist" aria-label="Architecture blueprints">
+      {architectureCases.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class={`arch-tab ${idx === 0 ? 'is-active' : ''}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`arch-panel-${item.id}`}
+          data-arch-tab={item.id}
+        >
+          <span class="tab-idx">{pad2(idx + 1)}</span>
+          <span data-i18n-en={item.tab} data-i18n-es={item.tabEs}>{item.tab}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Blueprint Panels -->
+    <div class="arch-panels">
+      {architectureCases.map((item, idx) => (
+        <article
+          id={`arch-panel-${item.id}`}
+          role="tabpanel"
+          class={`arch-panel ${idx === 0 ? 'is-active' : ''}`}
+          data-arch-panel={item.id}
+          hidden={idx !== 0}
+        >
+          <header class="bp-head">
+            <div class="bp-title-wrap">
+              <span class="bp-pattern-pill">
+                <span class="bp-pattern-key" data-i18n="arch.patternLabel">Pattern</span>
+                <span class="bp-pattern-sep" aria-hidden="true">·</span>
+                <span data-i18n-en={item.pattern} data-i18n-es={item.patternEs}>
+                  {item.pattern}
+                </span>
+              </span>
+              <h3 class="bp-title" data-i18n-en={item.title} data-i18n-es={item.titleEs}>
+                {item.title}
+              </h3>
+              <p class="bp-sub" data-i18n-en={item.subtitle} data-i18n-es={item.subtitleEs}>
+                {item.subtitle}
+              </p>
+            </div>
+            {item.repoUrl && (
+              <a
+                class="bp-repo"
+                href={item.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="github" class="h-4 w-4" />
+                <span data-i18n="arch.reference">View reference repository</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </header>
+
+          <!-- 4-Stage Visual Flow Diagram -->
+          <div class="bp-flow" aria-label="Architecture pipeline">
+            {item.nodes.map((node, nodeIdx) => (
+              <>
+                <div class="flow-node">
+                  <span class="node-tag">{node.tag}</span>
+                  <strong class="node-name">{node.name}</strong>
+                  <span class="node-detail" data-i18n-en={node.detail} data-i18n-es={node.detailEs}>
+                    {node.detail}
+                  </span>
+                </div>
+                {nodeIdx < item.nodes.length - 1 && (
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                )}
+              </>
+            ))}
+          </div>
+
+          <!-- ADR / Trade-off Callout -->
+          <div class="bp-adr">
+            <span class="bp-adr-label">
+              <span class="bp-adr-glyph" aria-hidden="true">◇</span>
+              <span data-i18n="arch.tradeoffLabel">Key Trade-off / ADR</span>
+            </span>
+            <p class="bp-adr-text" data-i18n-en={item.adr} data-i18n-es={item.adrEs}>
+              {item.adr}
+            </p>
+          </div>
+
+          <!-- 3-Column Engineering Analysis -->
+          <div class="bp-grid">
+            <div class="bp-card">
+              <span class="bp-card-key" data-i18n="arch.challenge">Context &amp; Challenge</span>
+              <p class="bp-card-text" data-i18n-en={item.problem} data-i18n-es={item.problemEs}>
+                {item.problem}
+              </p>
+            </div>
+
+            <div class="bp-card">
+              <span class="bp-card-key" data-i18n="arch.decisions">Architectural Decisions</span>
+              <ul class="bp-list">
+                {item.decisions.map((d, di) => (
+                  <li>
+                    <span class="bp-bullet" aria-hidden="true">▸</span>
+                    <span data-i18n-en={d} data-i18n-es={item.decisionsEs[di] ?? d}>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="bp-card">
+              <span class="bp-card-key" data-i18n="arch.outcomes">Engineering Outcomes</span>
+              <ul class="bp-list">
+                {item.outcomes.map((o, oi) => (
+                  <li>
+                    <span class="bp-bullet ok" aria-hidden="true">✓</span>
+                    <span data-i18n-en={o} data-i18n-es={item.outcomesEs[oi] ?? o}>{o}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <footer class="bp-foot">
+            <ul class="bp-stack" aria-label="Blueprint technologies">
+              {item.stack.map((tech) => (
+                <li>{tech}</li>
+              ))}
+            </ul>
+          </footer>
+        </article>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<script>
+  const initializeArchBlueprints = () => {
+    document.querySelectorAll<HTMLElement>('[data-arch-shell]').forEach((shell) => {
+      if (shell.dataset.ready === 'true') return;
+      shell.dataset.ready = 'true';
+
+      const tabs = Array.from(shell.querySelectorAll<HTMLButtonElement>('[data-arch-tab]'));
+      const panels = Array.from(shell.querySelectorAll<HTMLElement>('[data-arch-panel]'));
+
+      const activate = (id: string) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.archTab === id;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          const active = panel.dataset.archPanel === id;
+          panel.classList.toggle('is-active', active);
+          panel.hidden = !active;
+        });
+      };
+
+      shell.addEventListener('click', (event) => {
+        const tab = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-arch-tab]');
+        if (!tab) return;
+        const id = tab.dataset.archTab;
+        if (id) activate(id);
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initializeArchBlueprints);
+  initializeArchBlueprints();
+</script>
+
+<style>
+  .arch-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: -1rem 0 1.8rem;
+    color: rgb(110 231 183);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .arch-eyebrow .dash {
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .arch-shell {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 16px;
+    background:
+      radial-gradient(80% 45% at 50% 0%, rgba(52, 211, 153, 0.08), transparent 65%),
+      linear-gradient(180deg, rgba(25, 36, 66, 0.72), rgba(14, 22, 42, 0.88));
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 64px -18px rgba(4, 10, 26, 0.6);
+    overflow: hidden;
+  }
+
+  .arch-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    background: rgba(11, 18, 36, 0.55);
+  }
+
+  .arch-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.46rem 0.88rem;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 999px;
+    background: rgba(18, 26, 48, 0.55);
+    color: rgb(148 163 184);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 160ms ease;
+  }
+
+  .arch-tab:hover {
+    border-color: rgba(110, 231, 183, 0.4);
+    color: rgb(226 232 240);
+    transform: translateY(-1px);
+  }
+
+  .arch-tab.is-active {
+    border-color: rgba(110, 231, 183, 0.55);
+    background: rgba(16, 185, 129, 0.14);
+    color: rgb(110 231 183);
+  }
+
+  .tab-idx {
+    font-size: 0.62rem;
+    opacity: 0.7;
+  }
+
+  .arch-panel {
+    padding: 1.5rem 1.4rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    animation: bp-fade 240ms ease;
+  }
+
+  .arch-panel[hidden] {
+    display: none;
+  }
+
+  @keyframes bp-fade {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .bp-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+  }
+
+  .bp-pattern-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.55rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(110, 231, 183, 0.26);
+    background: rgba(16, 185, 129, 0.08);
+    color: rgb(187 247 208);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.66rem;
+  }
+
+  .bp-pattern-key {
+    color: rgb(110 231 183);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .bp-pattern-sep { opacity: 0.5; }
+
+  .bp-title {
+    margin: 0;
+    color: rgb(248 250 252);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .bp-sub {
+    margin: 0.3rem 0 0;
+    color: rgb(148 163 184);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    max-width: 66ch;
+  }
+
+  .bp-repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(110, 231, 183, 0.34);
+    background: rgba(16, 185, 129, 0.1);
+    color: rgb(110 231 183);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  }
+
+  .bp-repo:hover {
+    border-color: rgb(110 231 183);
+    background: rgba(16, 185, 129, 0.18);
+    transform: translateY(-1px);
+  }
+
+  /* Visual 4-Node Horizontal Pipeline */
+  .bp-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px dashed rgba(110, 231, 183, 0.22);
+    border-radius: 12px;
+    background: rgba(9, 15, 30, 0.65);
+  }
+
+  .flow-node {
+    display: flex;
+    flex-direction: column;
+    gap: 0.24rem;
+    padding: 0.75rem 0.82rem;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(25, 36, 66, 0.78), rgba(16, 24, 46, 0.72));
+    min-width: 0;
+    transition: border-color 200ms ease, transform 200ms ease;
+  }
+
+  .flow-node:hover {
+    border-color: rgba(110, 231, 183, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .node-tag {
+    color: rgb(110 231 183);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .node-name {
+    color: rgb(248 250 252);
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .node-detail {
+    color: rgb(148 163 184);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.66rem;
+    line-height: 1.4;
+  }
+
+  .flow-arrow {
+    align-self: center;
+    color: rgb(110 231 183);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* ADR Callout */
+  .bp-adr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 1.05rem;
+    border-left: 3px solid rgb(52 211 153);
+    border-radius: 0 10px 10px 0;
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  .bp-adr-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgb(110 231 183);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .bp-adr-text {
+    margin: 0;
+    color: rgb(226 232 240);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .bp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .bp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.05rem;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 12px;
+    background: rgba(11, 18, 36, 0.45);
+  }
+
+  .bp-card-key {
+    color: rgb(110 231 183);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .bp-card-text {
+    margin: 0;
+    color: rgb(203 213 225);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .bp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: rgb(203 213 225);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .bp-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .bp-bullet {
+    color: rgb(110 231 183);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .bp-foot {
+    padding-top: 0.15rem;
+  }
+
+  .bp-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bp-stack li {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(110, 231, 183, 0.24);
+    background: rgba(16, 185, 129, 0.08);
+    color: rgb(187 247 208);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+  }
+
+  /* Light mode */
+  :global(html:not(.dark)) .arch-eyebrow { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .arch-shell {
+    background: rgb(255 255 255);
+    border-color: rgb(226 232 240);
+    box-shadow: 0 18px 50px -14px rgba(15, 23, 42, 0.1);
+  }
+  :global(html:not(.dark)) .arch-tabs {
+    background: rgb(248 250 252);
+    border-bottom-color: rgb(226 232 240);
+  }
+  :global(html:not(.dark)) .arch-tab {
+    background: rgb(255 255 255);
+    border-color: rgb(226 232 240);
+    color: rgb(71 85 105);
+  }
+  :global(html:not(.dark)) .arch-tab.is-active {
+    background: rgb(236 253 245);
+    border-color: rgb(16 185 129);
+    color: rgb(5 150 105);
+  }
+  :global(html:not(.dark)) .bp-pattern-pill {
+    background: rgb(236 253 245);
+    border-color: rgb(167 243 208);
+    color: rgb(15 118 110);
+  }
+  :global(html:not(.dark)) .bp-pattern-key,
+  :global(html:not(.dark)) .bp-adr-label,
+  :global(html:not(.dark)) .node-tag,
+  :global(html:not(.dark)) .flow-arrow,
+  :global(html:not(.dark)) .bp-card-key,
+  :global(html:not(.dark)) .bp-bullet,
+  :global(html:not(.dark)) .bp-repo { color: rgb(5 150 105); }
+  :global(html:not(.dark)) .bp-title,
+  :global(html:not(.dark)) .node-name { color: rgb(15 23 42); }
+  :global(html:not(.dark)) .bp-sub,
+  :global(html:not(.dark)) .node-detail { color: rgb(71 85 105); }
+  :global(html:not(.dark)) .bp-flow {
+    background: rgb(248 250 252);
+    border-color: rgb(167 243 208);
+  }
+  :global(html:not(.dark)) .flow-node,
+  :global(html:not(.dark)) .bp-card {
+    background: rgb(255 255 255);
+    border-color: rgb(226 232 240);
+  }
+  :global(html:not(.dark)) .bp-adr {
+    background: rgb(236 253 245);
+    border-left-color: rgb(5 150 105);
+  }
+  :global(html:not(.dark)) .bp-adr-text,
+  :global(html:not(.dark)) .bp-card-text,
+  :global(html:not(.dark)) .bp-list { color: rgb(51 65 85); }
+  :global(html:not(.dark)) .bp-stack li {
+    background: rgb(236 253 245);
+    border-color: rgb(167 243 208);
+    color: rgb(15 118 110);
+  }
+
+  @media (max-width: 820px) {
+    .bp-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 740px) {
+    .bp-flow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .flow-arrow {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .bp-flow {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

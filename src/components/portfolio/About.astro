@@ -66,7 +66,12 @@ const iconByNetwork = {
             <span class="meta-lbl" data-i18n="about.curiosity">Curiosity</span>
           </li>
           <li>
-            <span class="meta-num" data-repo-count>{githubProfile.totalRepos ?? '—'}</span>
+            <span
+              class="meta-num"
+              data-repo-count
+              data-github-user={profile.githubUsername}
+              data-private-repos={githubProfile.privateRepos}
+            >{githubProfile.totalRepos ?? '—'}</span>
             <span class="meta-lbl" data-i18n="about.repos">Repos shipped</span>
           </li>
         </ul>
@@ -135,6 +140,17 @@ const iconByNetwork = {
     </div>
   </div>
 </Section>
+
+<script>
+  import { hydrateGitHubProfile } from '../../lib/github-client';
+
+  const initializeAbout = () => {
+    void hydrateGitHubProfile();
+  };
+
+  document.addEventListener('astro:page-load', initializeAbout);
+  initializeAbout();
+</script>
 
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap');

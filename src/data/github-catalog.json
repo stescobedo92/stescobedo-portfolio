@@ -1,0 +1,3026 @@
+[
+  {
+    "name": "json_commit",
+    "fullName": "stescobedo92/json_commit",
+    "description": "This project is an implementation of an in-memory, concurrent commit log service with a RESTful HTTP API. It's written in Go and follows modern software design practices like dependency injection and structured error handling.",
+    "htmlUrl": "https://github.com/stescobedo92/json_commit",
+    "homepage": null,
+    "pushedAt": "2026-12-23T06:07:52Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 13,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "stescobedo92",
+    "fullName": "stescobedo92/stescobedo92",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/stescobedo92",
+    "homepage": null,
+    "pushedAt": "2026-12-23T04:31:26Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 78,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": null,
+    "languages": []
+  },
+  {
+    "name": "kaps",
+    "fullName": "stescobedo92/kaps",
+    "description": "KAPS (Keep Assets Protected Securely)—next-gen solution for security that blends cutting-edge technology with simplicity.",
+    "htmlUrl": "https://github.com/stescobedo92/kaps",
+    "homepage": "http://stescobedo92.github.io/kaps/",
+    "pushedAt": "2026-12-23T04:08:38Z",
+    "isFork": false,
+    "stars": 3,
+    "commits": 49,
+    "defaultBranch": "master",
+    "release": "v0.2.0",
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Shell",
+      "Ruby"
+    ]
+  },
+  {
+    "name": "secretsimage",
+    "fullName": "stescobedo92/secretsimage",
+    "description": "Automatic, irreversible redaction of secrets and personal data in screenshots (Windows, Linux, macOS)",
+    "htmlUrl": "https://github.com/stescobedo92/secretsimage",
+    "homepage": null,
+    "pushedAt": "2026-12-23T03:00:10Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 16,
+    "defaultBranch": "master",
+    "release": "v0.2.1",
+    "license": "GPL-3.0",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "Python",
+      "CMake",
+      "C",
+      "Objective-C++"
+    ]
+  },
+  {
+    "name": "TicketOCR",
+    "fullName": "stescobedo92/TicketOCR",
+    "description": "high-performance native C++20 desktop application (Per-Monitor HiDPI Win32/GDI+ GUI), CLI automation tool, and end-to-end integration & KPI evaluation suite built to eliminate manual transcription of error screenshots in L1/L2/L3 IT Support & Service Desk operations.",
+    "htmlUrl": "https://github.com/stescobedo92/TicketOCR",
+    "homepage": null,
+    "pushedAt": "2026-12-23T03:00:08Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 6,
+    "defaultBranch": "master",
+    "release": "v1.1.0",
+    "license": "MIT",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "PowerShell",
+      "CMake",
+      "C"
+    ]
+  },
+  {
+    "name": "apppass",
+    "fullName": "stescobedo92/apppass",
+    "description": "Command-line application that allows you to generate, manage, and secure passwords efficiently. With advanced features like temporary passwords (OTP), memorable passwords, import/export, and auto-lock, apppass takes password management to the next level. ✨",
+    "htmlUrl": "https://github.com/stescobedo92/apppass",
+    "homepage": "https://stescobedo92.github.io/apppass/",
+    "pushedAt": "2026-12-23T01:57:19Z",
+    "isFork": false,
+    "stars": 6,
+    "commits": 200,
+    "defaultBranch": "main",
+    "release": "v2.1.0",
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Shell",
+      "PowerShell",
+      "Ruby"
+    ]
+  },
+  {
+    "name": "vault2fa-authenticator",
+    "fullName": "stescobedo92/vault2fa-authenticator",
+    "description": "Mobile 2FA authenticator app inspired by Microsoft Authenticator — RFC 6238 TOTP & RFC 4226 HOTP code generator, QR scanner, server validator, and developer integration hub.",
+    "htmlUrl": "https://github.com/stescobedo92/vault2fa-authenticator",
+    "homepage": null,
+    "pushedAt": "2026-12-23T00:29:36Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 6,
+    "defaultBranch": "main",
+    "release": "v1.0.0",
+    "license": null,
+    "primaryLanguage": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "CSS"
+    ]
+  },
+  {
+    "name": "WebcamBarcode",
+    "fullName": "stescobedo92/WebcamBarcode",
+    "description": "Read a printed number with a webcam, check the digits, and display a plain Code 128 barcode. The number stays a string throughout. 00123 and 123 produce different barcodes. All image processing runs on the computer.",
+    "htmlUrl": "https://github.com/stescobedo92/WebcamBarcode",
+    "homepage": null,
+    "pushedAt": "2026-12-23T00:22:34Z",
+    "isFork": false,
+    "stars": 0,
+    "commits": 3,
+    "defaultBranch": "master",
+    "release": "v0.2.0",
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Python",
+      "Shell"
+    ]
+  },
+  {
+    "name": "VelaMiniCompiler",
+    "fullName": "stescobedo92/VelaMiniCompiler",
+    "description": "Native-first Vela language and compiler — GUI, REST, GraphQL, gRPC",
+    "htmlUrl": "https://github.com/stescobedo92/VelaMiniCompiler",
+    "homepage": "https://stescobedo92.github.io/VelaMiniCompiler/",
+    "pushedAt": "2026-12-22T20:21:26Z",
+    "isFork": false,
+    "stars": 2,
+    "commits": 128,
+    "defaultBranch": "master",
+    "release": "v0.7.0",
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "PowerShell",
+      "Shell",
+      "C",
+      "JavaScript",
+      "Python"
+    ]
+  },
+  {
+    "name": "AgentUsageMonitor",
+    "fullName": "stescobedo92/AgentUsageMonitor",
+    "description": "Check cumulative AI agent usage from your system tray or menu bar. This C++20 desktop app reads local counters for Codex, Claude Code and OpenCode. It keeps token categories separate and marks missing measurements as unavailable.",
+    "htmlUrl": "https://github.com/stescobedo92/AgentUsageMonitor",
+    "homepage": null,
+    "pushedAt": "2026-12-21T21:59:33Z",
+    "isFork": false,
+    "stars": 0,
+    "commits": 4,
+    "defaultBranch": "main",
+    "release": "v1.0.1",
+    "license": null,
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "Python",
+      "Objective-C++",
+      "CMake",
+      "PowerShell",
+      "C"
+    ]
+  },
+  {
+    "name": "MindSlate",
+    "fullName": "stescobedo92/MindSlate",
+    "description": "A desktop editor for code, configuration files and local notes. MindSlate uses Rust and WarpUI. Open a file on its own or work across a directory. The project index, editor, data tools and notes work offline.",
+    "htmlUrl": "https://github.com/stescobedo92/MindSlate",
+    "homepage": null,
+    "pushedAt": "2026-12-21T16:51:35Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 27,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Shell"
+    ]
+  },
+  {
+    "name": "SqlStudio",
+    "fullName": "stescobedo92/SqlStudio",
+    "description": "SQL Studio is a desktop query editor for Microsoft SQL Server and Azure SQL Database. Browse database objects on the left, edit a script above the results, and switch between the grid and server messages without leaving the query tab.",
+    "htmlUrl": "https://github.com/stescobedo92/SqlStudio",
+    "homepage": "https://stescobedo92.github.io/SqlStudio/",
+    "pushedAt": "2026-12-20T22:21:55Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 105,
+    "defaultBranch": "master",
+    "release": "v1.0.0",
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "C#"
+    ]
+  },
+  {
+    "name": "BinaryCoffeeMobile",
+    "fullName": "stescobedo92/BinaryCoffeeMobile",
+    "description": "Binary Coffee Mobile is a Flutter application for reading and interacting with articles from binarycoffee.dev. It uses the same Binary Coffee GraphQL API consumed by the browser extension, then adapts the experience for Android, macOS, Windows, and Linux.",
+    "htmlUrl": "https://github.com/stescobedo92/BinaryCoffeeMobile",
+    "homepage": null,
+    "pushedAt": "2026-12-20T18:54:49Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 42,
+    "defaultBranch": "master",
+    "release": "v1.1.1",
+    "license": null,
+    "primaryLanguage": "Dart",
+    "languages": [
+      "Dart",
+      "C++",
+      "CMake",
+      "Kotlin",
+      "Swift",
+      "Shell"
+    ]
+  },
+  {
+    "name": "stellar",
+    "fullName": "stescobedo92/stellar",
+    "description": "Stellar is a header-only C++23 library that provides a curated set of professional string, collection, async, and text-building utilities",
+    "htmlUrl": "https://github.com/stescobedo92/stellar",
+    "homepage": "https://stescobedo92.github.io/stellar",
+    "pushedAt": "2026-12-20T17:06:34Z",
+    "isFork": false,
+    "stars": 2,
+    "commits": 17,
+    "defaultBranch": "master",
+    "release": "v0.2.0",
+    "license": "MIT",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "Python",
+      "CMake"
+    ]
+  },
+  {
+    "name": "AnyDataBaseFluent",
+    "fullName": "stescobedo92/AnyDataBaseFluent",
+    "description": "AnyDataBaseFluent is a library to fluently create a number of different database types.",
+    "htmlUrl": "https://github.com/stescobedo92/AnyDataBaseFluent",
+    "homepage": null,
+    "pushedAt": "2026-12-20T15:33:15Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 50,
+    "defaultBranch": "master",
+    "release": "v2.1.1",
+    "license": "MIT",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "PowerShell"
+    ]
+  },
+  {
+    "name": "dotver",
+    "fullName": "stescobedo92/dotver",
+    "description": "dotver is a .NET SDK version manager inspired by the ergonomics of nvm and sdkman, but focused on the dotnet ecosystem.",
+    "htmlUrl": "https://github.com/stescobedo92/dotver",
+    "homepage": null,
+    "pushedAt": "2026-12-20T13:41:43Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 61,
+    "defaultBranch": "master",
+    "release": "v0.6.1",
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "jwmv",
+    "fullName": "stescobedo92/jwmv",
+    "description": "A fast, lightweight CLI tool to install, manage, and switch between multiple Java (JDK) versions on Windows. Built with .NET 8, inspired by tools like SDKMAN! and nvm.",
+    "htmlUrl": "https://github.com/stescobedo92/jwmv",
+    "homepage": null,
+    "pushedAt": "2026-12-20T02:38:08Z",
+    "isFork": false,
+    "stars": 11,
+    "commits": 64,
+    "defaultBranch": "main",
+    "release": "v2.0.0",
+    "license": "MIT",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "OpenWeatherPlace",
+    "fullName": "stescobedo92/OpenWeatherPlace",
+    "description": "application allows you to get the current weather for any city using the OpenWeatherMap API. This project is written in C++ and leverages modern libraries for integration with external APIs.",
+    "htmlUrl": "https://github.com/stescobedo92/OpenWeatherPlace",
+    "homepage": null,
+    "pushedAt": "2026-12-14T12:45:13Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 14,
+    "defaultBranch": "main",
+    "release": "v1.2.1",
+    "license": null,
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "Python",
+      "CMake"
+    ]
+  },
+  {
+    "name": "TaskManagementApi",
+    "fullName": "stescobedo92/TaskManagementApi",
+    "description": "A high-performance, low-allocation RESTful API for managing tasks built with ASP.NET Core Minimal APIs on .NET 10 (C# 14).",
+    "htmlUrl": "https://github.com/stescobedo92/TaskManagementApi",
+    "homepage": null,
+    "pushedAt": "2026-11-19T07:29:35Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 10,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "packcheck",
+    "fullName": "stescobedo92/packcheck",
+    "description": "A validation gate for box labels and box contents that runs before the box is sealed. No box should ever be sealed without cross-checking product text, GTIN code, expiry date, lot, and the complete kit contents against its production order in SQL.",
+    "htmlUrl": "https://github.com/stescobedo92/packcheck",
+    "homepage": null,
+    "pushedAt": "2026-11-05T16:05:30Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 3,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go",
+      "HTML",
+      "PowerShell",
+      "Shell"
+    ]
+  },
+  {
+    "name": "vscode-wpf-xml-preview",
+    "fullName": "stescobedo92/vscode-wpf-xml-preview",
+    "description": "VS Code extension for real-time XML preview with WPF-style visual rendering",
+    "htmlUrl": "https://github.com/stescobedo92/vscode-wpf-xml-preview",
+    "homepage": "https://marketplace.visualstudio.com/items?itemName=stescobedo.wpf-xml-preview",
+    "pushedAt": "2026-11-03T13:24:45Z",
+    "isFork": false,
+    "stars": 6,
+    "commits": 9,
+    "defaultBranch": "main",
+    "release": "v1.1.0",
+    "license": "MIT",
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "TypeScript"
+    ]
+  },
+  {
+    "name": "csv_coincidence",
+    "fullName": "stescobedo92/csv_coincidence",
+    "description": "Often in the realm of data processing, CSV files are used to store tabular data, and it is important to be able to efficiently search and analyze that data this is the motivation behind the csv_coincidence that is a library focused on the searches for partial matches in a CSV file",
+    "htmlUrl": "https://github.com/stescobedo92/csv_coincidence",
+    "homepage": null,
+    "pushedAt": "2026-10-20T14:58:14Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 18,
+    "defaultBranch": "master",
+    "release": "v0.3.0",
+    "license": "MIT",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "GitSweep",
+    "fullName": "stescobedo92/GitSweep",
+    "description": "Command-line tool to analyze and clean local Git branches that are stale or already merged.",
+    "htmlUrl": "https://github.com/stescobedo92/GitSweep",
+    "homepage": null,
+    "pushedAt": "2026-10-16T19:58:57Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 32,
+    "defaultBranch": "master",
+    "release": "v1.2.2",
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "polypad",
+    "fullName": "stescobedo92/polypad",
+    "description": "Polyglot code scratchpad for the desktop (Tauri 2 + Rust + React): write a snippet, press F5, inspect rich results.",
+    "htmlUrl": "https://github.com/stescobedo92/polypad",
+    "homepage": null,
+    "pushedAt": "2026-10-14T03:32:04Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 71,
+    "defaultBranch": "main",
+    "release": "v0.1.0",
+    "license": "MIT",
+    "primaryLanguage": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "Rust",
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
+  },
+  {
+    "name": "DevNotes",
+    "fullName": "stescobedo92/DevNotes",
+    "description": "Notas tecnicas para desarrolladores: escritorio multiplataforma, local-first, Markdown como fuente de verdad e indice SQLite FTS5",
+    "htmlUrl": "https://github.com/stescobedo92/DevNotes",
+    "homepage": null,
+    "pushedAt": "2026-10-14T01:59:13Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 40,
+    "defaultBranch": "main",
+    "release": "v0.1.0",
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "PowerShell"
+    ]
+  },
+  {
+    "name": "swagger-cpp",
+    "fullName": "stescobedo92/swagger-cpp",
+    "description": "swaggercpp is a modern C++23 library for reading, writing, validating, traversing, and packaging Swagger/OpenAPI documents with a professional distribution setup.",
+    "htmlUrl": "https://github.com/stescobedo92/swagger-cpp",
+    "homepage": "https://stescobedo92.github.io/swagger-cpp/",
+    "pushedAt": "2026-10-14T00:12:32Z",
+    "isFork": false,
+    "stars": 6,
+    "commits": 28,
+    "defaultBranch": "master",
+    "release": "v0.4.0",
+    "license": "MIT",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "CMake",
+      "PowerShell",
+      "Python"
+    ]
+  },
+  {
+    "name": "az-dashboard",
+    "fullName": "stescobedo92/az-dashboard",
+    "description": "Azure-focused C++23 CLI. It audits Azure spending, Six-month cost trends, and waste signals from Azure Advisor, plus resource heuristics, then renders the results as an FTXUI table, JSON, CSV, or a PDF report.",
+    "htmlUrl": "https://github.com/stescobedo92/az-dashboard",
+    "homepage": null,
+    "pushedAt": "2026-09-30T22:17:56Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 47,
+    "defaultBranch": "master",
+    "release": "v0.3.0",
+    "license": "MIT",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "CMake",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "envsync",
+    "fullName": "stescobedo92/envsync",
+    "description": "Cross-platform CLI that hands secrets from Azure Key Vault, AWS Secrets Manager and HashiCorp Vault to a process or shell session, with no plain-text .env files.",
+    "htmlUrl": "https://github.com/stescobedo92/envsync",
+    "homepage": null,
+    "pushedAt": "2026-09-30T00:28:55Z",
+    "isFork": false,
+    "stars": 3,
+    "commits": 21,
+    "defaultBranch": "master",
+    "release": "v0.1.0",
+    "license": "MIT",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "Shell"
+    ]
+  },
+  {
+    "name": "homebrew-tap",
+    "fullName": "stescobedo92/homebrew-tap",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/homebrew-tap",
+    "homepage": null,
+    "pushedAt": "2026-09-29T14:37:20Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 13,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Ruby",
+    "languages": [
+      "Ruby"
+    ]
+  },
+  {
+    "name": "PipelineDevOpsTemplates",
+    "fullName": "stescobedo92/PipelineDevOpsTemplates",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/PipelineDevOpsTemplates",
+    "homepage": null,
+    "pushedAt": "2026-09-11T15:32:37Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 1,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Shell",
+    "languages": [
+      "Shell"
+    ]
+  },
+  {
+    "name": "HomeDeliveryBackend",
+    "fullName": "stescobedo92/HomeDeliveryBackend",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/HomeDeliveryBackend",
+    "homepage": null,
+    "pushedAt": "2026-09-11T14:52:12Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 2,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Dockerfile",
+    "languages": [
+      "Dockerfile",
+      "C#"
+    ]
+  },
+  {
+    "name": "dotnet-version-manager",
+    "fullName": "stescobedo92/dotnet-version-manager",
+    "description": "Command-line tool designed to simplify the process of managing multiple .NET SDK versions on your system",
+    "htmlUrl": "https://github.com/stescobedo92/dotnet-version-manager",
+    "homepage": null,
+    "pushedAt": "2026-07-19T21:49:11Z",
+    "isFork": false,
+    "stars": 27,
+    "commits": 52,
+    "defaultBranch": "master",
+    "release": "v0.4.0",
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "vela-packages-io",
+    "fullName": "stescobedo92/vela-packages-io",
+    "description": "A modern package gallery for the Vela programming language — inspired by nuget.org, built with Angular and deployed to GitHub Pages.",
+    "htmlUrl": "https://github.com/stescobedo92/vela-packages-io",
+    "homepage": "https://stescobedo92.github.io/vela-packages-io/",
+    "pushedAt": "2026-07-19T21:15:55Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 2,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "HTML",
+      "SCSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "FindLargeFiles",
+    "fullName": "stescobedo92/FindLargeFiles",
+    "description": "PowerShell module that scans a directory for the largest files and displays them in a formatted table with size in GB, MB, and the source path where they were found. It is useful for disk space analysis, storage cleanup, and identifying space-consuming files across your file system.",
+    "htmlUrl": "https://github.com/stescobedo92/FindLargeFiles",
+    "homepage": null,
+    "pushedAt": "2026-07-19T02:07:27Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 6,
+    "defaultBranch": "master",
+    "release": "v1.2.0",
+    "license": "MIT",
+    "primaryLanguage": "PowerShell",
+    "languages": [
+      "PowerShell"
+    ]
+  },
+  {
+    "name": "WinformsCleanArchitecture",
+    "fullName": "stescobedo92/WinformsCleanArchitecture",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/WinformsCleanArchitecture",
+    "homepage": null,
+    "pushedAt": "2026-07-10T17:44:29Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 8,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "stescobedo-portfolio",
+    "fullName": "stescobedo92/stescobedo-portfolio",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/stescobedo-portfolio",
+    "homepage": "https://stescobedo.com/",
+    "pushedAt": "2026-05-25T20:45:02Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 58,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Astro",
+    "languages": [
+      "Astro",
+      "TypeScript",
+      "HTML",
+      "MDX",
+      "JavaScript",
+      "CSS"
+    ]
+  },
+  {
+    "name": "GenericDtoSourceGenerator",
+    "fullName": "stescobedo92/GenericDtoSourceGenerator",
+    "description": "A powerful C# source generator that automatically generates Data Transfer Objects (DTOs) from your domain models at compile time.",
+    "htmlUrl": "https://github.com/stescobedo92/GenericDtoSourceGenerator",
+    "homepage": null,
+    "pushedAt": "2026-05-18T15:23:13Z",
+    "isFork": false,
+    "stars": 3,
+    "commits": 61,
+    "defaultBranch": "master",
+    "release": "v1.1.0",
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "hide-env-keys",
+    "fullName": "stescobedo92/hide-env-keys",
+    "description": "keeps every project's environment variables in one place: secrets in your OS's native keyring (Windows Credential Manager / macOS Keychain / Linux Secret Service), metadata in a local SQLite database (encrypted with SQLCipher when the feature is enabled at build time)",
+    "htmlUrl": "https://github.com/stescobedo92/hide-env-keys",
+    "homepage": null,
+    "pushedAt": "2026-05-18T00:55:27Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 78,
+    "defaultBranch": "master",
+    "release": "v0.1.1",
+    "license": "MIT",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "js-sem-highlight",
+    "fullName": "stescobedo92/js-sem-highlight",
+    "description": "A Rust LSP server that produces semantic tokens and visual lint hints for JavaScript, TypeScript, JSX and TSX. Tree-sitter for incremental parsing, oxc for scope resolution, tower-lsp for transport.",
+    "htmlUrl": "https://github.com/stescobedo92/js-sem-highlight",
+    "homepage": null,
+    "pushedAt": "2026-05-09T07:17:29Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 14,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "TypeScript",
+      "Python",
+      "Shell"
+    ]
+  },
+  {
+    "name": "corvus",
+    "fullName": "stescobedo92/corvus",
+    "description": "Fast, lightweight, and fully autonomous AI agent framework — deploy anywhere, swap any AI provider, and integrate seamlessly with major chat platforms.",
+    "htmlUrl": "https://github.com/stescobedo92/corvus",
+    "homepage": "https://profiletailors.com",
+    "pushedAt": "2026-03-18T22:36:27Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 407,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Kotlin",
+      "Shell",
+      "Vue",
+      "TypeScript",
+      "CSS"
+    ]
+  },
+  {
+    "name": "binary-coffee-cli",
+    "fullName": "stescobedo92/binary-coffee-cli",
+    "description": "Terminal UI client for Binary Coffee blog. Browse posts, search content, explore tags, and interact with the community - all from your terminal.",
+    "htmlUrl": "https://github.com/stescobedo92/binary-coffee-cli",
+    "homepage": null,
+    "pushedAt": "2026-03-18T05:17:10Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 10,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "TripNow",
+    "fullName": "stescobedo92/TripNow",
+    "description": "REST API for travel reservation management built with ASP.NET Core 8, PostgreSQL and Docker 🚀",
+    "htmlUrl": "https://github.com/stescobedo92/TripNow",
+    "homepage": null,
+    "pushedAt": "2026-03-10T15:57:19Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 8,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "pull-tracker",
+    "fullName": "stescobedo92/pull-tracker",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/pull-tracker",
+    "homepage": null,
+    "pushedAt": "2026-01-28T23:13:56Z",
+    "isFork": false,
+    "stars": 2,
+    "commits": 15,
+    "defaultBranch": "main",
+    "release": "v1.0.0",
+    "license": null,
+    "primaryLanguage": "Swift",
+    "languages": [
+      "Swift",
+      "Shell"
+    ]
+  },
+  {
+    "name": "ModHeader",
+    "fullName": "stescobedo92/ModHeader",
+    "description": "ModHeader is a high-performance HTTP proxy server designed to add, modify, and delete HTTP request and response headers on the fly.",
+    "htmlUrl": "https://github.com/stescobedo92/ModHeader",
+    "homepage": null,
+    "pushedAt": "2026-01-13T13:04:22Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 19,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "PersonRegisterApp",
+    "fullName": "stescobedo92/PersonRegisterApp",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/PersonRegisterApp",
+    "homepage": null,
+    "pushedAt": "2026-01-05T16:29:21Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 16,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "HTML",
+    "languages": [
+      "HTML",
+      "C#",
+      "CSS"
+    ]
+  },
+  {
+    "name": "HolidayAPI",
+    "fullName": "stescobedo92/HolidayAPI",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/HolidayAPI",
+    "homepage": null,
+    "pushedAt": "2025-09-01T21:53:40Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 1,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "natural_query_lib",
+    "fullName": "stescobedo92/natural_query_lib",
+    "description": "Lightweight Python library designed to simplify SQL query building and execution. It combines a fluent API with dynamic parameter binding and JSON support, making it easier for developers to work with SQL databases in an efficient and Pythonic way.",
+    "htmlUrl": "https://github.com/stescobedo92/natural_query_lib",
+    "homepage": null,
+    "pushedAt": "2025-08-30T16:59:39Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 31,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Python",
+    "languages": [
+      "Python"
+    ]
+  },
+  {
+    "name": "MoneyFlow",
+    "fullName": "stescobedo92/MoneyFlow",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/MoneyFlow",
+    "homepage": null,
+    "pushedAt": "2025-08-26T15:41:24Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 22,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "chrome-tab-monitor",
+    "fullName": "stescobedo92/chrome-tab-monitor",
+    "description": "A Python utility that connects to Chrome/Chromium via the DevTools Protocol and automatically closes any tab whose title matches one or more user-provided keywords.",
+    "htmlUrl": "https://github.com/stescobedo92/chrome-tab-monitor",
+    "homepage": null,
+    "pushedAt": "2025-05-22T04:54:10Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 8,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Python",
+    "languages": [
+      "Python"
+    ]
+  },
+  {
+    "name": "git-csharp",
+    "fullName": "stescobedo92/git-csharp",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/git-csharp",
+    "homepage": null,
+    "pushedAt": "2025-04-16T05:10:40Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 25,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "Shell"
+    ]
+  },
+  {
+    "name": "QuicklyPassword",
+    "fullName": "stescobedo92/QuicklyPassword",
+    "description": "A modern and high-performance web service for generating cryptographically secure passwords using .NET 8 Minimal APIs.",
+    "htmlUrl": "https://github.com/stescobedo92/QuicklyPassword",
+    "homepage": null,
+    "pushedAt": "2025-03-22T19:17:46Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 14,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "http-server-rust",
+    "fullName": "stescobedo92/http-server-rust",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/http-server-rust",
+    "homepage": null,
+    "pushedAt": "2025-03-13T17:03:17Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 14,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Shell"
+    ]
+  },
+  {
+    "name": "WpfWeatherMap",
+    "fullName": "stescobedo92/WpfWeatherMap",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/WpfWeatherMap",
+    "homepage": null,
+    "pushedAt": "2025-01-22T13:55:08Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 2,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "ScheduleYourTask",
+    "fullName": "stescobedo92/ScheduleYourTask",
+    "description": "ScheduleYourTask is a package that allows the scheduling of tasks.",
+    "htmlUrl": "https://github.com/stescobedo92/ScheduleYourTask",
+    "homepage": null,
+    "pushedAt": "2025-01-12T00:41:00Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 32,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "naturalquerylib",
+    "fullName": "stescobedo92/naturalquerylib",
+    "description": "a highly flexible SQL query builder written in Rust! This library allows you to build and execute SQL queries with ease, while supporting dynamic parameters and JSON encoding for database compatibility.",
+    "htmlUrl": "https://github.com/stescobedo92/naturalquerylib",
+    "homepage": null,
+    "pushedAt": "2025-01-10T06:03:27Z",
+    "isFork": false,
+    "stars": 4,
+    "commits": 9,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "gui-qrcode-generator",
+    "fullName": "stescobedo92/gui-qrcode-generator",
+    "description": "Desktop application developed in Golang using the Fyne framework that allows generating QR codes from user-inputted text. Additionally, generated QR codes can be saved in PNG or JPG formats.",
+    "htmlUrl": "https://github.com/stescobedo92/gui-qrcode-generator",
+    "homepage": null,
+    "pushedAt": "2025-01-08T17:11:19Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 19,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "FileUploadBlazorApp",
+    "fullName": "stescobedo92/FileUploadBlazorApp",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/FileUploadBlazorApp",
+    "homepage": null,
+    "pushedAt": "2025-01-07T01:00:43Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 6,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "CSS",
+    "languages": [
+      "CSS",
+      "HTML",
+      "C#"
+    ]
+  },
+  {
+    "name": "MasterEmailPaperCut",
+    "fullName": "stescobedo92/MasterEmailPaperCut",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/MasterEmailPaperCut",
+    "homepage": null,
+    "pushedAt": "2025-01-06T21:56:23Z",
+    "isFork": false,
+    "stars": 0,
+    "commits": 6,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "safe_user",
+    "fullName": "stescobedo92/safe_user",
+    "description": "secure user management system built with Rust, seamlessly integrated with Microsoft SQL Server using the SQLx crate. ",
+    "htmlUrl": "https://github.com/stescobedo92/safe_user",
+    "homepage": null,
+    "pushedAt": "2025-01-06T14:55:55Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 26,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "TSQL",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "FormulaAirLine",
+    "fullName": "stescobedo92/FormulaAirLine",
+    "description": "integration between .NET and RabbitMQ, showcasing how to effectively manage communication between services using message brokers.",
+    "htmlUrl": "https://github.com/stescobedo92/FormulaAirLine",
+    "homepage": null,
+    "pushedAt": "2025-01-02T06:17:54Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 29,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "DotNetRedis",
+    "fullName": "stescobedo92/DotNetRedis",
+    "description": "This project demonstrates a simple connection between a .NET application and a Redis server.",
+    "htmlUrl": "https://github.com/stescobedo92/DotNetRedis",
+    "homepage": null,
+    "pushedAt": "2025-01-01T21:32:57Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 14,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "Reactivities",
+    "fullName": "stescobedo92/Reactivities",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/Reactivities",
+    "homepage": null,
+    "pushedAt": "2024-10-29T18:03:39Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 58,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "C#",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "name": "SalesSystem",
+    "fullName": "stescobedo92/SalesSystem",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/SalesSystem",
+    "homepage": null,
+    "pushedAt": "2024-10-02T20:22:08Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 15,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "MultiTenancyDemo",
+    "fullName": "stescobedo92/MultiTenancyDemo",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/MultiTenancyDemo",
+    "homepage": null,
+    "pushedAt": "2024-06-26T18:39:57Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 18,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "crud-surrealdb",
+    "fullName": "stescobedo92/crud-surrealdb",
+    "description": "This program demonstrates basic CRUD (Create, Read, Update, Delete) operations using SurrealDB for managing product data.",
+    "htmlUrl": "https://github.com/stescobedo92/crud-surrealdb",
+    "homepage": null,
+    "pushedAt": "2024-05-07T04:33:53Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 11,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "graphql-rust",
+    "fullName": "stescobedo92/graphql-rust",
+    "description": "This is a simple example demonstrating how to use Async GraphQL with Axum to create a GraphQL API server.",
+    "htmlUrl": "https://github.com/stescobedo92/graphql-rust",
+    "homepage": null,
+    "pushedAt": "2024-05-07T03:04:00Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 12,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "rust-api-mongodb",
+    "fullName": "stescobedo92/rust-api-mongodb",
+    "description": "This project provides a simple API for managing users using Actix web framework and MongoDB.",
+    "htmlUrl": "https://github.com/stescobedo92/rust-api-mongodb",
+    "homepage": null,
+    "pushedAt": "2024-03-27T00:03:38Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 17,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "DotNetDiscordBot",
+    "fullName": "stescobedo92/DotNetDiscordBot",
+    "description": "A Discord bot implemented in C# using the Discord.Net library. The bot is designed to respond to messages received in Discord channels",
+    "htmlUrl": "https://github.com/stescobedo92/DotNetDiscordBot",
+    "homepage": null,
+    "pushedAt": "2024-03-19T22:02:01Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 11,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "qrcode-generator",
+    "fullName": "stescobedo92/qrcode-generator",
+    "description": "This is a simple Rust program that generates QR codes from user-provided text. The program utilizes the qrcode library to generate the QR code and the image library to render it and save it as a grayscale image.",
+    "htmlUrl": "https://github.com/stescobedo92/qrcode-generator",
+    "homepage": null,
+    "pushedAt": "2024-03-19T19:17:04Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 25,
+    "defaultBranch": "master",
+    "release": "v1.0.2",
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "PokemonWebScrapper",
+    "fullName": "stescobedo92/PokemonWebScrapper",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/PokemonWebScrapper",
+    "homepage": null,
+    "pushedAt": "2024-03-15T16:55:56Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 10,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "django-rest",
+    "fullName": "stescobedo92/django-rest",
+    "description": "Django-based RESTful study project facilitating efficient data management, allowing creation, retrieval, updating, and deletion of study-related information securely.",
+    "htmlUrl": "https://github.com/stescobedo92/django-rest",
+    "homepage": null,
+    "pushedAt": "2024-03-12T12:24:51Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 10,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Python",
+    "languages": [
+      "Python"
+    ]
+  },
+  {
+    "name": "minimalist-text-editor",
+    "fullName": "stescobedo92/minimalist-text-editor",
+    "description": "Minimalist Text Editor is a simple command-line utility designed for quick and basic text editing tasks. With a lightweight codebase, it offers essential functionality for users who require straightforward editing capabilities without the complexity of larger text editing software.",
+    "htmlUrl": "https://github.com/stescobedo92/minimalist-text-editor",
+    "homepage": null,
+    "pushedAt": "2024-02-16T16:35:09Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 13,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C",
+    "languages": [
+      "C"
+    ]
+  },
+  {
+    "name": "wallpaper",
+    "fullName": "stescobedo92/wallpaper",
+    "description": "This C++ project provides a straightforward utility for changing the desktop wallpaper on both Windows and Linux operating systems. The program takes a command-line argument, which should be the file path to the desired image.",
+    "htmlUrl": "https://github.com/stescobedo92/wallpaper",
+    "homepage": null,
+    "pushedAt": "2024-02-06T01:31:07Z",
+    "isFork": false,
+    "stars": 2,
+    "commits": 11,
+    "defaultBranch": "master",
+    "release": "wallppaper-linux-0.0.1",
+    "license": "GPL-3.0",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "CMake"
+    ]
+  },
+  {
+    "name": "VideoCaptureOpenCV",
+    "fullName": "stescobedo92/VideoCaptureOpenCV",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/VideoCaptureOpenCV",
+    "homepage": null,
+    "pushedAt": "2023-12-28T16:40:15Z",
+    "isFork": false,
+    "stars": 2,
+    "commits": 5,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "CMake",
+    "languages": [
+      "CMake",
+      "C++"
+    ]
+  },
+  {
+    "name": "MergePdf",
+    "fullName": "stescobedo92/MergePdf",
+    "description": "MergePDF project is an PDF document merging application designed to simplify and expedite the combination of multiple PDF files into a single, organized document. This tool will provide users with an efficient solution for organizing, merging, and managing their PDF files with ease.",
+    "htmlUrl": "https://github.com/stescobedo92/MergePdf",
+    "homepage": null,
+    "pushedAt": "2023-12-27T04:44:33Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 16,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "RecordSystemAudio",
+    "fullName": "stescobedo92/RecordSystemAudio",
+    "description": "RecordSystmAudio is a project develop in C# dedicated to capture and record the audio output of the system. This application enables users to capture the sounds produced by their computer, allowing for the recording of system-wide audio, including music, notifications, and other audio output",
+    "htmlUrl": "https://github.com/stescobedo92/RecordSystemAudio",
+    "homepage": null,
+    "pushedAt": "2023-12-27T04:20:58Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 31,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "BinaryCoffeeShop",
+    "fullName": "stescobedo92/BinaryCoffeeShop",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/BinaryCoffeeShop",
+    "homepage": null,
+    "pushedAt": "2023-12-26T21:29:18Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 11,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "client-cpp_server-go",
+    "fullName": "stescobedo92/client-cpp_server-go",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/client-cpp_server-go",
+    "homepage": null,
+    "pushedAt": "2023-11-23T17:53:18Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 7,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "AGPL-3.0",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "Go"
+    ]
+  },
+  {
+    "name": "RandomNumbers",
+    "fullName": "stescobedo92/RandomNumbers",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/RandomNumbers",
+    "homepage": null,
+    "pushedAt": "2023-11-23T13:00:28Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 7,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++"
+    ]
+  },
+  {
+    "name": "sqlite3-demo",
+    "fullName": "stescobedo92/sqlite3-demo",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/sqlite3-demo",
+    "homepage": null,
+    "pushedAt": "2023-11-20T14:41:18Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 7,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "AGPL-3.0",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "CMake"
+    ]
+  },
+  {
+    "name": "mongodb-python",
+    "fullName": "stescobedo92/mongodb-python",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/mongodb-python",
+    "homepage": null,
+    "pushedAt": "2023-10-31T17:31:59Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 2,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Python",
+    "languages": [
+      "Python"
+    ]
+  },
+  {
+    "name": "CrowApi",
+    "fullName": "stescobedo92/CrowApi",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/CrowApi",
+    "homepage": null,
+    "pushedAt": "2023-10-31T00:00:21Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 3,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "CMake"
+    ]
+  },
+  {
+    "name": "RandomPassGenerator",
+    "fullName": "stescobedo92/RandomPassGenerator",
+    "description": "This project involves a C++ program designed to generate random passwords efficiently and securely, without relying on external libraries. By utilizing an improved random number generator (std::mt19937) and a uniform distribution, the program generates passwords with alphanumeric characters (0-9, A-F). The password length is determined by the user.",
+    "htmlUrl": "https://github.com/stescobedo92/RandomPassGenerator",
+    "homepage": null,
+    "pushedAt": "2023-10-30T22:56:00Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 7,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++"
+    ]
+  },
+  {
+    "name": "correct-word",
+    "fullName": "stescobedo92/correct-word",
+    "description": "The correct-word project is an application that utilizes the pyspellchecker library to identify and correct spelling errors in a given text. The application loads a dictionary of words and then scans the text for misspelled words. Once identified, it suggests corrections and offers a list of candidate words for each spelling error.",
+    "htmlUrl": "https://github.com/stescobedo92/correct-word",
+    "homepage": null,
+    "pushedAt": "2023-10-30T20:51:01Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 3,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Python",
+    "languages": [
+      "Python"
+    ]
+  },
+  {
+    "name": "postg",
+    "fullName": "stescobedo92/postg",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/postg",
+    "homepage": null,
+    "pushedAt": "2023-09-15T20:09:02Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 4,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "initialize_fields",
+    "fullName": "stescobedo92/initialize_fields",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/initialize_fields",
+    "homepage": null,
+    "pushedAt": "2023-07-14T03:37:29Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 6,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "unique_ptr",
+    "fullName": "stescobedo92/unique_ptr",
+    "description": "library in Rust is inspired by the unique_ptr smart pointer in C++. Both implementations share the same fundamental purpose: providing unique ownership of dynamically allocated objects and ensuring proper deallocation.",
+    "htmlUrl": "https://github.com/stescobedo92/unique_ptr",
+    "homepage": null,
+    "pushedAt": "2023-07-12T18:09:55Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 18,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "EFReletionships",
+    "fullName": "stescobedo92/EFReletionships",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/EFReletionships",
+    "homepage": null,
+    "pushedAt": "2023-07-12T14:44:35Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 12,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "balanced_brackets",
+    "fullName": "stescobedo92/balanced_brackets",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/balanced_brackets",
+    "homepage": null,
+    "pushedAt": "2023-07-12T14:22:09Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 5,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "HandlingWindowsServices",
+    "fullName": "stescobedo92/HandlingWindowsServices",
+    "description": "This is a command line (CLI) application with which you can keep track of Windows services, and know the different states of a Windows process.",
+    "htmlUrl": "https://github.com/stescobedo92/HandlingWindowsServices",
+    "homepage": null,
+    "pushedAt": "2023-07-04T03:56:52Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 3,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "CosmosDBExample",
+    "fullName": "stescobedo92/CosmosDBExample",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/CosmosDBExample",
+    "homepage": null,
+    "pushedAt": "2023-04-19T18:24:50Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 6,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "SendingAzureEventHubsBasic",
+    "fullName": "stescobedo92/SendingAzureEventHubsBasic",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/SendingAzureEventHubsBasic",
+    "homepage": null,
+    "pushedAt": "2023-04-19T16:30:04Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 9,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "AsyncDotNetApi",
+    "fullName": "stescobedo92/AsyncDotNetApi",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/AsyncDotNetApi",
+    "homepage": null,
+    "pushedAt": "2023-04-18T20:24:16Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 26,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "CourseSpring",
+    "fullName": "stescobedo92/CourseSpring",
+    "description": "This project is a simple example of how to create a RESTful api using spring-boot",
+    "htmlUrl": "https://github.com/stescobedo92/CourseSpring",
+    "homepage": null,
+    "pushedAt": "2023-04-18T19:15:11Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 13,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Java",
+    "languages": [
+      "Java"
+    ]
+  },
+  {
+    "name": "bncf-messagebus",
+    "fullName": "stescobedo92/bncf-messagebus",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/bncf-messagebus",
+    "homepage": null,
+    "pushedAt": "2023-03-27T23:34:28Z",
+    "isFork": false,
+    "stars": 3,
+    "commits": 11,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "compressTo",
+    "fullName": "stescobedo92/compressTo",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/compressTo",
+    "homepage": null,
+    "pushedAt": "2023-02-22T18:29:16Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 6,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "GPL-3.0",
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "go-gorm-restapi",
+    "fullName": "stescobedo92/go-gorm-restapi",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/go-gorm-restapi",
+    "homepage": null,
+    "pushedAt": "2023-02-21T05:40:47Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 14,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "csvToJson",
+    "fullName": "stescobedo92/csvToJson",
+    "description": "This is a package that allows you to convert a csv to json and vice versa in a very easy way.",
+    "htmlUrl": "https://github.com/stescobedo92/csvToJson",
+    "homepage": null,
+    "pushedAt": "2023-02-15T17:01:57Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 4,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "BinaryCoffeSQLite",
+    "fullName": "stescobedo92/BinaryCoffeSQLite",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/BinaryCoffeSQLite",
+    "homepage": null,
+    "pushedAt": "2023-02-03T04:44:32Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 22,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "QMake"
+    ]
+  },
+  {
+    "name": "plexsys-develop",
+    "fullName": "stescobedo92/plexsys-develop",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/plexsys-develop",
+    "homepage": null,
+    "pushedAt": "2023-01-31T02:37:46Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 2,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "BSD-3-Clause",
+    "primaryLanguage": "PHP",
+    "languages": [
+      "PHP",
+      "Shell",
+      "Batchfile"
+    ]
+  },
+  {
+    "name": "MessageBrokerRabbitMQ",
+    "fullName": "stescobedo92/MessageBrokerRabbitMQ",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/MessageBrokerRabbitMQ",
+    "homepage": null,
+    "pushedAt": "2023-01-25T15:10:14Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 10,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "CrudQtFireBase",
+    "fullName": "stescobedo92/CrudQtFireBase",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/CrudQtFireBase",
+    "homepage": null,
+    "pushedAt": "2023-01-23T22:05:16Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 5,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "QMake"
+    ]
+  },
+  {
+    "name": "NetMauiFirebase",
+    "fullName": "stescobedo92/NetMauiFirebase",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/NetMauiFirebase",
+    "homepage": null,
+    "pushedAt": "2023-01-18T04:16:19Z",
+    "isFork": false,
+    "stars": 2,
+    "commits": 11,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "ASP.NetCoreGithubOAuth",
+    "fullName": "stescobedo92/ASP.NetCoreGithubOAuth",
+    "description": "Simple project to connect asp.net core app with GitHub and show all your information about your profile.",
+    "htmlUrl": "https://github.com/stescobedo92/ASP.NetCoreGithubOAuth",
+    "homepage": null,
+    "pushedAt": "2023-01-12T23:08:52Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 14,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "GraphQLExampleTopLevel",
+    "fullName": "stescobedo92/GraphQLExampleTopLevel",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/GraphQLExampleTopLevel",
+    "homepage": null,
+    "pushedAt": "2022-11-11T13:55:11Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 8,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "business-finder-vue",
+    "fullName": "stescobedo92/business-finder-vue",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/business-finder-vue",
+    "homepage": null,
+    "pushedAt": "2022-03-02T08:39:44Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 9,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "Vue",
+      "HTML"
+    ]
+  },
+  {
+    "name": "w3schools-scrapper",
+    "fullName": "stescobedo92/w3schools-scrapper",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/w3schools-scrapper",
+    "homepage": null,
+    "pushedAt": "2022-02-04T02:33:03Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 2,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "EDXSolutions",
+    "fullName": "stescobedo92/EDXSolutions",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/EDXSolutions",
+    "homepage": null,
+    "pushedAt": "2021-12-03T02:54:12Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 3,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "MHInfinitySolution",
+    "fullName": "stescobedo92/MHInfinitySolution",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/MHInfinitySolution",
+    "homepage": null,
+    "pushedAt": "2021-09-17T05:00:59Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 8,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Java",
+    "languages": [
+      "Java"
+    ]
+  },
+  {
+    "name": "LeetCodeSolutions",
+    "fullName": "stescobedo92/LeetCodeSolutions",
+    "description": "This repository contains solutions to various problems on the https://leetcode.com site.",
+    "htmlUrl": "https://github.com/stescobedo92/LeetCodeSolutions",
+    "homepage": null,
+    "pushedAt": "2021-09-12T06:00:45Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 4,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "perceptron",
+    "fullName": "stescobedo92/perceptron",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/perceptron",
+    "homepage": null,
+    "pushedAt": "2021-09-05T02:39:37Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 10,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Java",
+    "languages": [
+      "Java"
+    ]
+  },
+  {
+    "name": "GolangAssistant",
+    "fullName": "stescobedo92/GolangAssistant",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/GolangAssistant",
+    "homepage": null,
+    "pushedAt": "2021-08-21T23:38:31Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 10,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "DownloadYoutubeVideo",
+    "fullName": "stescobedo92/DownloadYoutubeVideo",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/DownloadYoutubeVideo",
+    "homepage": null,
+    "pushedAt": "2021-08-11T00:36:59Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 9,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "python-mongodb-crud",
+    "fullName": "stescobedo92/python-mongodb-crud",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/python-mongodb-crud",
+    "homepage": null,
+    "pushedAt": "2021-07-30T05:55:35Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 9,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Python",
+    "languages": [
+      "Python"
+    ]
+  },
+  {
+    "name": "CompanyEmployeesApi",
+    "fullName": "stescobedo92/CompanyEmployeesApi",
+    "description": "CompanyEmployeesApi is an integral project to keep track of employees in a company.",
+    "htmlUrl": "https://github.com/stescobedo92/CompanyEmployeesApi",
+    "homepage": null,
+    "pushedAt": "2021-07-23T19:08:48Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 2,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "Launcher",
+    "fullName": "stescobedo92/Launcher",
+    "description": "Launcher is an application to help those GNU / Linux users to create their launchers more easily.",
+    "htmlUrl": "https://github.com/stescobedo92/Launcher",
+    "homepage": null,
+    "pushedAt": "2021-07-16T12:52:56Z",
+    "isFork": false,
+    "stars": 3,
+    "commits": 30,
+    "defaultBranch": "main",
+    "release": "v1.0.2-beta.3",
+    "license": null,
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "CMake"
+    ]
+  },
+  {
+    "name": "SpringSqlServer",
+    "fullName": "stescobedo92/SpringSqlServer",
+    "description": "This project is an example of how you can connect a full rest api using spring-boot boot with microsoft sql server.",
+    "htmlUrl": "https://github.com/stescobedo92/SpringSqlServer",
+    "homepage": null,
+    "pushedAt": "2021-07-05T15:27:00Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 14,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Java",
+    "languages": [
+      "Java"
+    ]
+  },
+  {
+    "name": "BlazorMongoDB",
+    "fullName": "stescobedo92/BlazorMongoDB",
+    "description": "To connect Blazor client with MongoDB",
+    "htmlUrl": "https://github.com/stescobedo92/BlazorMongoDB",
+    "homepage": null,
+    "pushedAt": "2021-05-30T00:42:31Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 20,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "name": "MongoDbApi",
+    "fullName": "stescobedo92/MongoDbApi",
+    "description": "REST API for connect with mongodb database",
+    "htmlUrl": "https://github.com/stescobedo92/MongoDbApi",
+    "homepage": null,
+    "pushedAt": "2021-05-29T20:25:24Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 23,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "AspNetCoreMVCWithWCF",
+    "fullName": "stescobedo92/AspNetCoreMVCWithWCF",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/AspNetCoreMVCWithWCF",
+    "homepage": null,
+    "pushedAt": "2021-04-07T13:50:00Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 20,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "HTML"
+    ]
+  },
+  {
+    "name": "GSI-Solution",
+    "fullName": "stescobedo92/GSI-Solution",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/GSI-Solution",
+    "homepage": null,
+    "pushedAt": "2021-03-29T20:27:34Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 22,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "first-spring-app",
+    "fullName": "stescobedo92/first-spring-app",
+    "description": "First SpringBoot app",
+    "htmlUrl": "https://github.com/stescobedo92/first-spring-app",
+    "homepage": null,
+    "pushedAt": "2021-03-24T03:16:19Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 3,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Java",
+    "languages": [
+      "Java"
+    ]
+  },
+  {
+    "name": "php-generator-composer",
+    "fullName": "stescobedo92/php-generator-composer",
+    "description": "This is an example generator composer php in javascript",
+    "htmlUrl": "https://github.com/stescobedo92/php-generator-composer",
+    "homepage": null,
+    "pushedAt": "2021-03-24T02:37:44Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 7,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "WebPageToEpub",
+    "fullName": "stescobedo92/WebPageToEpub",
+    "description": "For learn how to work go-docker library and I used the pandoc docker image to convert web pages into an epub.",
+    "htmlUrl": "https://github.com/stescobedo92/WebPageToEpub",
+    "homepage": null,
+    "pushedAt": "2021-03-24T01:46:10Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 8,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "GoApiRest",
+    "fullName": "stescobedo92/GoApiRest",
+    "description": "First Api REST in Go",
+    "htmlUrl": "https://github.com/stescobedo92/GoApiRest",
+    "homepage": null,
+    "pushedAt": "2021-03-24T01:16:50Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 5,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go"
+    ]
+  },
+  {
+    "name": "ApiJwt",
+    "fullName": "stescobedo92/ApiJwt",
+    "description": "This example API shows how to implement JSON Web Token authentication and authorization with NET 6.0, built from scratch.",
+    "htmlUrl": "https://github.com/stescobedo92/ApiJwt",
+    "homepage": null,
+    "pushedAt": "2021-03-18T16:22:01Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 7,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "Market.API",
+    "fullName": "stescobedo92/Market.API",
+    "description": "Simple RESTful API built with Net6 to show how to create RESTful services using a decoupled, maintainable architecture.",
+    "htmlUrl": "https://github.com/stescobedo92/Market.API",
+    "homepage": null,
+    "pushedAt": "2021-03-18T15:51:03Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 25,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "EmployeeRegistrationAPI",
+    "fullName": "stescobedo92/EmployeeRegistrationAPI",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/EmployeeRegistrationAPI",
+    "homepage": null,
+    "pushedAt": "2020-12-08T21:56:54Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 15,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#"
+    ]
+  },
+  {
+    "name": "employee-register-client",
+    "fullName": "stescobedo92/employee-register-client",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/employee-register-client",
+    "homepage": null,
+    "pushedAt": "2020-12-08T21:30:08Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 36,
+    "defaultBranch": "main",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "name": "App_FizzBuzz",
+    "fullName": "stescobedo92/App_FizzBuzz",
+    "description": "Creating Test-Driven for FizzBuzz project",
+    "htmlUrl": "https://github.com/stescobedo92/App_FizzBuzz",
+    "homepage": null,
+    "pushedAt": "2020-12-07T21:41:28Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 6,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Java",
+    "languages": [
+      "Java"
+    ]
+  },
+  {
+    "name": "saloon",
+    "fullName": "stescobedo92/saloon",
+    "description": "wordPress plugin for the custom post type basics",
+    "htmlUrl": "https://github.com/stescobedo92/saloon",
+    "homepage": null,
+    "pushedAt": "2020-10-13T16:15:38Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 72,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "PHP",
+      "Hack",
+      "CSS"
+    ]
+  },
+  {
+    "name": "vscode-binary-coffee",
+    "fullName": "stescobedo92/vscode-binary-coffee",
+    "description": "Binary Coffee snippets for write articles",
+    "htmlUrl": "https://github.com/stescobedo92/vscode-binary-coffee",
+    "homepage": null,
+    "pushedAt": "2020-03-22T01:51:02Z",
+    "isFork": false,
+    "stars": 3,
+    "commits": 44,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "HTML"
+    ]
+  },
+  {
+    "name": "binary-coffee_blazor",
+    "fullName": "stescobedo92/binary-coffee_blazor",
+    "description": "Creando una primera aplicacion en Blazor",
+    "htmlUrl": "https://github.com/stescobedo92/binary-coffee_blazor",
+    "homepage": null,
+    "pushedAt": "2020-01-25T03:50:58Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": 1,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "name": "media-center",
+    "fullName": "stescobedo92/media-center",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/media-center",
+    "homepage": null,
+    "pushedAt": "2019-07-09T18:26:29Z",
+    "isFork": false,
+    "stars": 1,
+    "commits": null,
+    "defaultBranch": null,
+    "release": null,
+    "license": null,
+    "primaryLanguage": null,
+    "languages": []
+  },
+  {
+    "name": "winget-pkgs",
+    "fullName": "stescobedo92/winget-pkgs",
+    "description": "The Microsoft community Windows Package Manager manifest repository",
+    "htmlUrl": "https://github.com/stescobedo92/winget-pkgs",
+    "homepage": null,
+    "pushedAt": "2026-12-23T03:01:04Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 432107,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": null,
+    "languages": []
+  },
+  {
+    "name": "toasty",
+    "fullName": "stescobedo92/toasty",
+    "description": "Tiny Windows toast notification CLI (229 KB)",
+    "htmlUrl": "https://github.com/stescobedo92/toasty",
+    "homepage": null,
+    "pushedAt": "2026-12-23T01:43:48Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 69,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "PowerShell",
+      "CMake",
+      "C"
+    ]
+  },
+  {
+    "name": "vcpkg",
+    "fullName": "stescobedo92/vcpkg",
+    "description": "C++ Library Manager for Windows, Linux, and MacOS",
+    "htmlUrl": "https://github.com/stescobedo92/vcpkg",
+    "homepage": null,
+    "pushedAt": "2026-12-20T16:19:45Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 30912,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "CMake",
+    "languages": [
+      "CMake",
+      "PowerShell",
+      "C++",
+      "Shell",
+      "Python",
+      "C"
+    ]
+  },
+  {
+    "name": "next-meeting",
+    "fullName": "stescobedo92/next-meeting",
+    "description": "A terminal application that tells how long until your next meeting. (Google calendar)",
+    "htmlUrl": "https://github.com/stescobedo92/next-meeting",
+    "homepage": null,
+    "pushedAt": "2026-11-06T07:34:53Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 84,
+    "defaultBranch": "main",
+    "release": "v1.0.0",
+    "license": "GPL-3.0",
+    "primaryLanguage": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "Rust",
+      "Go",
+      "CSS",
+      "HTML"
+    ]
+  },
+  {
+    "name": "conan-center-index",
+    "fullName": "stescobedo92/conan-center-index",
+    "description": "Recipes for the ConanCenter repository",
+    "htmlUrl": "https://github.com/stescobedo92/conan-center-index",
+    "homepage": "https://conan.io/center",
+    "pushedAt": "2026-05-26T04:28:17Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 23985,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Python",
+    "languages": [
+      "Python",
+      "C++",
+      "CMake",
+      "C",
+      "M4",
+      "Cuda"
+    ]
+  },
+  {
+    "name": "edit",
+    "fullName": "stescobedo92/edit",
+    "description": "We all edit.",
+    "htmlUrl": "https://github.com/stescobedo92/edit",
+    "homepage": null,
+    "pushedAt": "2026-04-28T16:50:18Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 439,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "Shell",
+      "Python",
+      "PowerShell",
+      "JavaScript",
+      "HTML"
+    ]
+  },
+  {
+    "name": "aws-doctor",
+    "fullName": "stescobedo92/aws-doctor",
+    "description": "Powerful open-source CLI to audit security, costs, and best practices in AWS. 🩺 ☁️",
+    "htmlUrl": "https://github.com/stescobedo92/aws-doctor",
+    "homepage": "https://awsdoctor.compacompila.com/",
+    "pushedAt": "2026-04-06T16:51:52Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 165,
+    "defaultBranch": "main",
+    "release": "v2.6.4",
+    "license": "MIT",
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go",
+      "Shell"
+    ]
+  },
+  {
+    "name": "bitcoin_asic",
+    "fullName": "stescobedo92/bitcoin_asic",
+    "description": "Simple bitcoin asic miner for educational purposes and small projects",
+    "htmlUrl": "https://github.com/stescobedo92/bitcoin_asic",
+    "homepage": null,
+    "pushedAt": "2026-01-27T16:36:37Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 5,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "CMake"
+    ]
+  },
+  {
+    "name": "opengrok",
+    "fullName": "stescobedo92/opengrok",
+    "description": "OpenGrok is a fast and usable source code search and cross reference engine, written in Java",
+    "htmlUrl": "https://github.com/stescobedo92/opengrok",
+    "homepage": "http://oracle.github.io/opengrok/",
+    "pushedAt": "2026-01-21T04:20:30Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 7726,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Java",
+    "languages": [
+      "Java",
+      "HTML",
+      "Lex",
+      "Python",
+      "JavaScript",
+      "TSQL"
+    ]
+  },
+  {
+    "name": "DockerImageSave",
+    "fullName": "stescobedo92/DockerImageSave",
+    "description": "Download Docker images as files. Useful if you are located in places where DockerHub is blocked.",
+    "htmlUrl": "https://github.com/stescobedo92/DockerImageSave",
+    "homepage": "https://dockerimagesave.akiel.dev/",
+    "pushedAt": "2026-01-21T04:01:44Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 436,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go",
+      "HTML",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "windows-rs",
+    "fullName": "stescobedo92/windows-rs",
+    "description": "Rust for Windows",
+    "htmlUrl": "https://github.com/stescobedo92/windows-rs",
+    "homepage": "https://kennykerr.ca/rust-getting-started/",
+    "pushedAt": "2026-01-08T20:06:51Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 1766,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "Apache-2.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust",
+      "C",
+      "HTML",
+      "JavaScript",
+      "CSS",
+      "TypeScript"
+    ]
+  },
+  {
+    "name": "porkbun-ddns",
+    "fullName": "stescobedo92/porkbun-ddns",
+    "description": "Keep your Porkbun DNS records updated with your current IP address ",
+    "htmlUrl": "https://github.com/stescobedo92/porkbun-ddns",
+    "homepage": null,
+    "pushedAt": "2025-05-12T22:59:35Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 161,
+    "defaultBranch": "main",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "inadyn-porkbun",
+    "fullName": "stescobedo92/inadyn-porkbun",
+    "description": "In-a-Dyn is a dynamic DNS client with multiple SSL/TLS library support",
+    "htmlUrl": "https://github.com/stescobedo92/inadyn-porkbun",
+    "homepage": "https://troglobit.com/projects/inadyn/",
+    "pushedAt": "2024-09-08T14:38:14Z",
+    "isFork": true,
+    "stars": 2,
+    "commits": 1349,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "GPL-2.0",
+    "primaryLanguage": "C",
+    "languages": [
+      "C",
+      "M4",
+      "Makefile",
+      "Ruby",
+      "Dockerfile",
+      "Shell"
+    ]
+  },
+  {
+    "name": "github-readme-stats",
+    "fullName": "stescobedo92/github-readme-stats",
+    "description": ":zap: Dynamically generated stats for your github readmes",
+    "htmlUrl": "https://github.com/stescobedo92/github-readme-stats",
+    "homepage": "https://github-readme-stats.vercel.app",
+    "pushedAt": "2024-03-14T21:44:55Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 1292,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "MIT",
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "Shell"
+    ]
+  },
+  {
+    "name": "vpnr-try",
+    "fullName": "stescobedo92/vpnr-try",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/vpnr-try",
+    "homepage": null,
+    "pushedAt": "2023-09-04T01:38:07Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 24,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "Apache-2.0",
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "klum",
+    "fullName": "stescobedo92/klum",
+    "description": "Kubernetes Lazy User Manager",
+    "htmlUrl": "https://github.com/stescobedo92/klum",
+    "homepage": null,
+    "pushedAt": "2023-08-02T18:59:23Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 55,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "Apache-2.0",
+    "primaryLanguage": "Go",
+    "languages": [
+      "Go",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "cpy-service",
+    "fullName": "stescobedo92/cpy-service",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/cpy-service",
+    "homepage": null,
+    "pushedAt": "2023-08-01T16:38:35Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 4,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Rust",
+    "languages": [
+      "Rust"
+    ]
+  },
+  {
+    "name": "nginx-certbot-setup",
+    "fullName": "stescobedo92/nginx-certbot-setup",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/nginx-certbot-setup",
+    "homepage": null,
+    "pushedAt": "2022-10-20T23:21:18Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 22,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "Shell",
+    "languages": [
+      "Shell"
+    ]
+  },
+  {
+    "name": "pistache",
+    "fullName": "stescobedo92/pistache",
+    "description": "A high-performance REST toolkit written in C++",
+    "htmlUrl": "https://github.com/stescobedo92/pistache",
+    "homepage": null,
+    "pushedAt": "2021-11-23T22:07:19Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 1540,
+    "defaultBranch": "master",
+    "release": null,
+    "license": "Apache-2.0",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "Meson",
+      "CMake",
+      "JavaScript",
+      "Shell",
+      "CSS"
+    ]
+  },
+  {
+    "name": "cake",
+    "fullName": "stescobedo92/cake",
+    "description": "Cake (C# Make) is a cross platform build automation system.",
+    "htmlUrl": "https://github.com/stescobedo92/cake",
+    "homepage": "http://cakebuild.net/",
+    "pushedAt": "2020-10-15T13:52:26Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 2996,
+    "defaultBranch": "develop",
+    "release": "v0.8.0",
+    "license": "MIT",
+    "primaryLanguage": "C#",
+    "languages": [
+      "C#",
+      "PowerShell",
+      "Shell"
+    ]
+  },
+  {
+    "name": "nodejs-express-api",
+    "fullName": "stescobedo92/nodejs-express-api",
+    "description": "Scaffolding of a nodejs project with Express",
+    "htmlUrl": "https://github.com/stescobedo92/nodejs-express-api",
+    "homepage": null,
+    "pushedAt": "2020-09-17T15:48:25Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 27,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "JavaScript",
+    "languages": [
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "neural-network-PI",
+    "fullName": "stescobedo92/neural-network-PI",
+    "description": "A repository on GitHub.",
+    "htmlUrl": "https://github.com/stescobedo92/neural-network-PI",
+    "homepage": null,
+    "pushedAt": "2020-06-18T19:42:41Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 15,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "CMake"
+    ]
+  },
+  {
+    "name": "cuban-opensource",
+    "fullName": "stescobedo92/cuban-opensource",
+    "description": "Awesome list of Cuban opensource projects. Just to know what is being openly developed in Cuba.",
+    "htmlUrl": "https://github.com/stescobedo92/cuban-opensource",
+    "homepage": "https://t.me/blogswlx",
+    "pushedAt": "2020-02-01T23:07:55Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 157,
+    "defaultBranch": "master",
+    "release": null,
+    "license": null,
+    "primaryLanguage": null,
+    "languages": []
+  },
+  {
+    "name": "blazor",
+    "fullName": "stescobedo92/blazor",
+    "description": "Blazor is a .NET web framework using C#/Razor and HTML that runs in the browser with WebAssembly.",
+    "htmlUrl": "https://github.com/stescobedo92/blazor",
+    "homepage": "https://blazor.net/",
+    "pushedAt": "2020-01-17T16:28:53Z",
+    "isFork": true,
+    "stars": 1,
+    "commits": 1011,
+    "defaultBranch": "master",
+    "release": "v3.1.0",
+    "license": "Apache-2.0",
+    "primaryLanguage": "PowerShell",
+    "languages": [
+      "PowerShell",
+      "Shell",
+      "C#",
+      "CMake",
+      "Batchfile"
+    ]
+  }
+]

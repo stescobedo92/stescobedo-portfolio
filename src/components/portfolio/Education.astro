@@ -107,14 +107,24 @@ const uptime = views.reduce((max, v) => Math.max(max, v.years ?? 0), 0);
               )}
             </header>
 
-            <h3 class="edu-title">{item.credential}</h3>
+            <h3
+              class="edu-title"
+              data-i18n-en={item.credential}
+              data-i18n-es={item.credentialEs ?? item.credential}
+            >{item.credential}</h3>
 
             <p class="edu-school">
               <span class="school-glyph" aria-hidden="true">❯</span>
-              {item.school}
+              <span data-i18n-en={item.school} data-i18n-es={item.schoolEs ?? item.school}>
+                {item.school}
+              </span>
             </p>
 
-            <p class="edu-detail">{item.detail}</p>
+            <p
+              class="edu-detail"
+              data-i18n-en={item.detail}
+              data-i18n-es={item.detailEs ?? item.detail}
+            >{item.detail}</p>
 
             {item.focus && item.focus.length > 0 && (
               <ul class="edu-focus" aria-label="Focus areas">

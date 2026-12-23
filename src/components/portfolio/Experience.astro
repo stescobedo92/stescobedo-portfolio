@@ -201,12 +201,39 @@ const totalYears = (() => {
 
             <div class="commit-message">
               <span class="msg-prefix">feat<span class="msg-paren">(</span>career<span class="msg-paren">)</span><span class="msg-colon">:</span></span>
-              <span class="msg-role">{item.role}</span>
+              <span
+                class="msg-role"
+                data-i18n-en={item.role}
+                data-i18n-es={item.roleEs ?? item.role}
+              >{item.role}</span>
               <span class="msg-at">@</span>
               <span class="msg-company">{item.company}</span>
             </div>
 
-            <p class="commit-body">{item.summary}</p>
+            <p
+              class="commit-body"
+              data-i18n-en={item.summary}
+              data-i18n-es={item.summaryEs ?? item.summary}
+            >{item.summary}</p>
+
+            {item.metrics && item.metrics.length > 0 && (
+              <ul class="commit-metrics" aria-label="Engineering scope">
+                {item.metrics.map((metric) => (
+                  <li class="metric-chip">
+                    <span class="metric-dot" aria-hidden="true">◆</span>
+                    <span>{metric}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {item.stack && item.stack.length > 0 && (
+              <ul class="commit-stack" aria-label="Role tech stack">
+                {item.stack.map((tech) => (
+                  <li class="stack-chip">{tech}</li>
+                ))}
+              </ul>
+            )}
 
             <div class="commit-stats">
               <span class="stat-pill">
@@ -234,7 +261,11 @@ const totalYears = (() => {
                   <li class="diff-line">
                     <span class="diff-num">{pad2(i + 1)}</span>
                     <span class="diff-plus" aria-hidden="true">+</span>
-                    <span class="diff-text">{highlight}</span>
+                    <span
+                      class="diff-text"
+                      data-i18n-en={highlight}
+                      data-i18n-es={item.highlightsEs?.[i] ?? highlight}
+                    >{highlight}</span>
                   </li>
                 ))}
               </ul>
@@ -1294,6 +1325,69 @@ const totalYears = (() => {
     .stat-pill {
       font-size: 0.62rem;
     }
+  }
+
+  .commit-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+  }
+
+  .metric-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(110, 231, 183, 0.28);
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--emerald-100);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+  }
+
+  .metric-dot {
+    color: var(--emerald-400);
+    font-size: 0.56rem;
+  }
+
+  .commit-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0 0 0.95rem;
+    padding: 0;
+  }
+
+  .stack-chip {
+    padding: 0.16rem 0.52rem;
+    border-radius: 5px;
+    border: 1px dashed rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.35);
+    color: rgba(203, 213, 225, 0.85);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+  }
+
+  :global(html:not(.dark)) .metric-chip {
+    background: rgb(236 253 245);
+    border-color: rgb(167 243 208);
+    color: rgb(15 118 110);
+  }
+
+  :global(html:not(.dark)) .metric-dot {
+    color: rgb(5 150 105);
+  }
+
+  :global(html:not(.dark)) .stack-chip {
+    background: rgb(248 250 252);
+    border-color: rgb(203 213 225);
+    color: rgb(51 65 85);
   }
 
   @media (prefers-reduced-motion: reduce) {

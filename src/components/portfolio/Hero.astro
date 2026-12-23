@@ -94,8 +94,13 @@ const iconByNetwork = {
         </li>
         <li>
           <span class="prop-key">repos:</span>
-          <span class="prop-val num" data-repo-count>{githubProfile.totalRepos ?? '—'}</span>
-          <span class="prop-comment" data-i18n="hero.reposComment">// public on github</span>
+          <span
+            class="prop-val num"
+            data-repo-count
+            data-github-user={profile.githubUsername}
+            data-private-repos={githubProfile.privateRepos}
+          >{githubProfile.totalRepos ?? '—'}</span>
+          <span class="prop-comment" data-i18n="hero.reposComment">// on github</span>
           <span class="prop-comma">,</span>
         </li>
         <li>
@@ -115,10 +120,24 @@ const iconByNetwork = {
           </span>
           <span class="cta-glow" aria-hidden="true"></span>
         </a>
-        <a class="cta secondary" href={withBase('Sergio_Triana_Escobedo_CV.pdf')} download>
+        <a class="cta secondary" href={withBase('resume')}>
+          <span class="cta-label">
+            <Icon name="folder" class="h-4 w-4" />
+            <span data-i18n="hero.resume">Resume / CV</span>
+          </span>
+        </a>
+        <a
+          class="cta secondary"
+          href={withBase('Sergio_Triana_Escobedo_CV.pdf')}
+          data-cv-pdf-link
+          data-href-en={withBase('Sergio_Triana_Escobedo_CV.pdf')}
+          data-href-es={withBase('Sergio_Triana_Escobedo_CV_ES.pdf')}
+          download
+          aria-label="Download PDF Resume"
+        >
           <span class="cta-label">
             <Icon name="download" class="h-4 w-4" />
-            <span data-i18n="hero.resume">Resume / CV</span>
+            <span data-i18n="hero.downloadPdf">PDF</span>
           </span>
         </a>
         <a class="cta ghost" href="#projects">
@@ -211,7 +230,10 @@ const iconByNetwork = {
 </section>
 
 <script>
+  import { hydrateGitHubProfile } from '../../lib/github-client';
+
   const initializeHero = () => {
+    void hydrateGitHubProfile();
     const hero = document.getElementById('hero');
     if (!hero || (hero as any).dataset.ready === 'true') return;
     (hero as any).dataset.ready = 'true';
