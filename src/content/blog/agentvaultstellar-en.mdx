@@ -1,0 +1,117 @@
+---
+title: "AgentVaultStellar: The Wallet AI Agents Can't Drain"
+description: "I built a Soroban vault where the owner sets hard payment rules and the AI agent can only pay within them. How it works, with real testnet transactions."
+pubDate: 2026-12-26
+image: "/images/blog/agentvaultstellar-web-app.png"
+category: "Blockchain"
+categoryColor: "violet"
+author:
+  name: "Sergio Triana Escobedo"
+  avatar: "/ste-avatar.jpeg"
+readingTime: 8
+featured: true
+tags: ["stellar", "soroban", "rust", "ai-agents", "payments"]
+---
+
+# AgentVaultStellar: The Wallet AI Agents Can't Drain
+
+An AI agent that pays for things needs a key, and whoever controls the agent controls that key. One prompt injection, one bug, or one endless loop is enough to empty the wallet.
+
+That is the problem I set out to solve at the **Stellar Hacks: Full Orbit** hackathon: give an agent money without giving it absolute power over that money.
+
+![The web app during the demo: a 5 XLM payment went through, and a 500 XLM payment was blocked because it does not fit the limits](/images/blog/agentvaultstellar-web-app.png)
+
+## The idea: rules in the contract, not in the agent
+
+The analogy is simple. Today, if you want an agent to pay for you on-chain, you hand it your wallet key: like giving an employee the key to the safe. AgentVaultStellar is the safe with a guard inside.
+
+The money lives in a Soroban smart contract on Stellar. The **owner** defines the rules once:
+
+- **Per-payment cap**: never more than X per transaction.
+- **Destination allowlist**: it can only pay approved addresses.
+- **Daily budget**: at most this much per day, resetting automatically.
+- **Kill switch**: pause all agent payments instantly.
+
+The **agent** can only call one function: `pay`. Every payment goes through five checks in order: not paused? amount above zero? within the per-payment cap? destination allowed? within today's budget? If any single check fails, the contract returns a typed error and **not a single stroop moves**.
+
+The key design decision: the rules live in the contract, not in the prompt or the agent's code. Limits written in a prompt disappear as soon as someone takes over the agent. The contract does not care who holds the agent's key: a stolen key is still bound by every rule, and the owner can stop it with one transaction.
+
+## Two keys, two powers
+
+| Call | Who | What it does |
+| --- | --- | --- |
+| `initialize` | Owner, once | Sets the owner, agent, token, limit per payment and daily budget |
+| `deposit` | Anyone | Adds money to the vault |
+| `pay` | Agent | Pays an allowed destination, within the rules |
+| `set_rules` | Owner | Changes the limit per payment and the daily budget |
+| `add_to_allowlist`, `remove_from_allowlist` | Owner | Chooses who can be paid |
+| `pause`, `unpause` | Owner | Kill switch for all agent payments |
+| `withdraw` | Owner | Takes money out, even while paused |
+| `get_state` | Anyone | Reads the rules and what was spent today |
+
+Pausing stops the agent, not the owner: after an incident, the owner pauses first and withdraws after.
+
+## The demo: an agent trying to drain the vault
+
+The project is live on Stellar testnet. Contract: [`CAVLFBBYJ42YQ4ZTGYWOAVBOPEXXBTSDGRS45QYULNU6SB2F4V3BQPX4`](https://stellar.expert/explorer/testnet/contract/CAVLFBBYJ42YQ4ZTGYWOAVBOPEXXBTSDGRS45QYULNU6SB2F4V3BQPX4)
+
+With a limit of 10 XLM per payment and 25 XLM per day, this is what the agent did in the demo. Blocked payments are real transactions too, so you can look up each one in the explorer:
+
+| The agent tries | Outcome | Why |
+| --- | --- | --- |
+| Pay 5 XLM to an allowed destination | ✅ Paid | A normal API-credit purchase |
+| Pay 500 XLM after a prompt injection | ⛔ Blocked | `ExceedsPerPayment`: over the 10 XLM cap |
+| Pay 1 XLM to an unknown address | ⛔ Blocked | `NotAllowlisted`: the owner never approved it |
+| Pay 5 XLM again and again | ✅ Paid 4 times | Until the day's 25 XLM are spent |
+| Pay 5 XLM once more | ⛔ Blocked | `ExceedsDailyBudget`: the day is over |
+
+The vault went from 1,000 to 975 XLM: exactly the five valid payments. Not one more.
+
+One detail I like: blocked payments go on the ledger. Wallets normally stop when a simulation fails; the demo submits anyway, so each block is a failed transaction anyone can verify, and the reason comes from the ledger itself.
+
+## Try it yourself
+
+You do not need an account or any XLM: the deploy script creates testnet accounts and funds them.
+
+```bash
+# 1. Deploy your own vault
+./scripts/deploy.sh
+
+# 2. Let the agent try to drain it
+./scripts/demo.sh
+
+# 3. Open the web app
+cd web
+npm ci
+npm run dev
+```
+
+On Windows PowerShell, run the scripts as `powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1` and so on. The **Run demo** button sends the same payments from the browser while the budget fills up, and the owner controls work with the Freighter wallet on testnet.
+
+After every attempt, the agent reads the vault again and stops with an error if the balance or the budget is off by even one stroop. Validation is end to end against testnet, not just unit tests:
+
+```bash
+cargo test --workspace     # contract and agent
+cd web && npm test         # web app
+./scripts/e2e.sh           # everything on testnet, about 2 minutes
+```
+
+The end-to-end test deploys a separate vault, runs the demo while a stranger attacks the vault, and then the agent tries every owner function. It also checks that nothing gets paid while the vault is paused or when it holds too little.
+
+## Design decisions
+
+- **All state is one storage entry.** Every check reads the same snapshot, and a failed payment changes nothing.
+- **Changing the rules does not reset the day.** What was already spent today still counts against the new budget.
+- **`initialize` is a separate call.** Someone could initialize a new contract before you do, but only as their own vault: the owner has to sign, and it works only once.
+
+## Honest limitations
+
+This is a hackathon project on testnet and nobody has audited the contract: do not use it with real money. The agent is a scripted simulator, not a language model; it plays an agent that has already been fooled. And the rules limit the damage but do not judge a purchase: a fooled agent can still waste today's budget at an allowed destination.
+
+The budget resets at 00:00 UTC, so an agent can spend two budgets within minutes around midnight. A rolling 24-hour window is on the roadmap, along with exposing `pay` as an MCP tool so any agent can use the vault without custom code, and paying for web APIs over x402.
+
+## Closing
+
+Agents are going to pay for things: API credits, data, compute, other agents. The question is not whether we give them money, but how much they can lose on the worst day. With AgentVaultStellar, that answer is a number the owner chose.
+
+Open source, MIT license: [github.com/stescobedo92/AgentVaultStellar](https://github.com/stescobedo92/AgentVaultStellar)

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/portfolio/Icon.astro';
+import ArticleImage from '../../components/ArticleImage.astro';
 import { format, formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { profile } from '../../data/portfolio';
@@ -197,7 +198,7 @@ const toc = (headings ?? []).filter((h: any) => h.depth >= 2 && h.depth <= 3);
 
         <!-- Article body -->
         <div class="article-body">
-          <Content />
+          <Content components={{ img: ArticleImage }} />
         </div>
 
         <!-- Article footer / share / tags -->
@@ -968,6 +969,9 @@ const toc = (headings ?? []).filter((h: any) => h.depth >= 2 && h.depth <= 3);
     font-family: var(--reader-mono);
     font-size: 0.86em;
   }
+
+  /* Long unbroken tokens (e.g. contract addresses) must wrap on small screens */
+  .article-body p code { overflow-wrap: anywhere; }
 
   .article-body pre {
     position: relative;
@@ -1756,6 +1760,7 @@ const toc = (headings ?? []).filter((h: any) => h.depth >= 2 && h.depth <= 3);
     .md-file { padding: 5.5rem 1rem 3rem; }
     .article-body { font-size: 1.05rem; line-height: 1.7; }
     .article-body > p:first-of-type::first-letter { font-size: 3.5rem; }
+    .article-body table { display: block; overflow-x: auto; }
     .adj-grid { grid-template-columns: 1fr; }
     .adj-card.next { text-align: left; }
     .adj-card.next .adj-label { justify-content: flex-start; }

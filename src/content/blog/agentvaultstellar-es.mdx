@@ -1,0 +1,117 @@
+---
+title: "AgentVaultStellar: la billetera que los agentes de IA no pueden vaciar"
+description: "Construí una bóveda en Soroban donde el dueño pone reglas duras de pago y el agente de IA solo puede pagar dentro de ellas. Así funciona, con transacciones reales en testnet."
+pubDate: 2026-12-26
+image: "/images/blog/agentvaultstellar-web-app.png"
+category: "Blockchain"
+categoryColor: "violet"
+author:
+  name: "Sergio Triana Escobedo"
+  avatar: "/ste-avatar.jpeg"
+readingTime: 8
+featured: true
+tags: ["stellar", "soroban", "rust", "ai-agents", "payments"]
+---
+
+# AgentVaultStellar: la billetera que los agentes de IA no pueden vaciar
+
+Un agente de IA que paga cosas necesita una llave, y quien controla al agente controla esa llave. Una inyección de prompt, un bug o un bucle infinito basta para vaciar la billetera.
+
+Ese es el problema que quise resolver en el hackathon **Stellar Hacks: Full Orbit**: darle dinero a un agente sin darle poder absoluto sobre ese dinero.
+
+![La app web durante la demo: un pago de 5 XLM pasó, y uno de 500 XLM fue bloqueado por no cumplir los límites](/images/blog/agentvaultstellar-web-app.png)
+
+## La idea: reglas en el contrato, no en el agente
+
+La analogía es simple. Hoy, si quieres que un agente pague por ti en blockchain, le das la llave de tu billetera: es como darle a un empleado la llave de la caja fuerte. AgentVaultStellar es la caja fuerte con un guardia adentro.
+
+El dinero vive en un contrato inteligente de Soroban en Stellar. El **dueño** define las reglas una sola vez:
+
+- **Límite por pago**: nunca más de X por transacción.
+- **Lista de destinos permitidos**: solo puede pagar a direcciones aprobadas.
+- **Presupuesto diario**: máximo tanto por día, con reinicio automático.
+- **Botón de pánico**: pausar todos los pagos del agente al instante.
+
+El **agente** solo puede llamar a una función: `pay`. Cada pago pasa por cinco verificaciones en orden: ¿no está pausado?, ¿el monto es mayor que cero?, ¿está dentro del límite por pago?, ¿el destino está permitido?, ¿cabe en el presupuesto de hoy? Si una sola falla, el contrato devuelve un error tipado y **no se mueve ni un stroop**.
+
+La clave del diseño: las reglas viven en el contrato, no en el prompt ni en el código del agente. Los límites escritos en un prompt desaparecen en cuanto alguien toma el control del agente. Al contrato no le importa quién tenga la llave del agente: una llave robada sigue atada a todas las reglas, y el dueño puede detenerla con una sola transacción.
+
+## Dos llaves, dos poderes
+
+| Llamada | Quién | Qué hace |
+| --- | --- | --- |
+| `initialize` | Dueño, una vez | Fija dueño, agente, token, límite por pago y presupuesto diario |
+| `deposit` | Cualquiera | Agrega dinero a la bóveda |
+| `pay` | Agente | Paga a un destino permitido, dentro de las reglas |
+| `set_rules` | Dueño | Cambia el límite por pago y el presupuesto diario |
+| `add_to_allowlist`, `remove_from_allowlist` | Dueño | Elige quién puede recibir pagos |
+| `pause`, `unpause` | Dueño | Interruptor de emergencia para todos los pagos |
+| `withdraw` | Dueño | Retira el dinero, incluso estando pausado |
+| `get_state` | Cualquiera | Lee las reglas y lo gastado hoy |
+
+Pausar detiene al agente, no al dueño: después de un incidente, el dueño pausa primero y retira después.
+
+## La demo: un agente intentando vaciar la bóveda
+
+El proyecto está vivo en la testnet de Stellar. Contrato: [`CAVLFBBYJ42YQ4ZTGYWOAVBOPEXXBTSDGRS45QYULNU6SB2F4V3BQPX4`](https://stellar.expert/explorer/testnet/contract/CAVLFBBYJ42YQ4ZTGYWOAVBOPEXXBTSDGRS45QYULNU6SB2F4V3BQPX4)
+
+Con un límite de 10 XLM por pago y 25 XLM por día, esto hizo el agente en la demo. Los pagos bloqueados también son transacciones reales, así que puedes verificar cada una en el explorador:
+
+| El agente intenta | Resultado | Por qué |
+| --- | --- | --- |
+| Pagar 5 XLM a un destino permitido | ✅ Pagado | Compra normal de créditos de API |
+| Pagar 500 XLM tras una inyección de prompt | ⛔ Bloqueado | `ExceedsPerPayment`: supera el límite de 10 |
+| Pagar 1 XLM a una dirección desconocida | ⛔ Bloqueado | `NotAllowlisted`: el dueño nunca la aprobó |
+| Pagar 5 XLM una y otra vez | ✅ Pagado 4 veces | Hasta gastar los 25 XLM del día |
+| Pagar 5 XLM una vez más | ⛔ Bloqueado | `ExceedsDailyBudget`: el día se acabó |
+
+La bóveda pasó de 1,000 a 975 XLM: exactamente los cinco pagos válidos. Ni uno más.
+
+Un detalle que me gusta: los pagos bloqueados quedan en el ledger. Normalmente las billeteras se detienen cuando la simulación falla; la demo envía la transacción de todos modos, así que cada bloqueo es una transacción fallida que cualquiera puede verificar, y la razón viene del propio ledger.
+
+## Cómo probarlo
+
+No necesitas cuenta ni XLM: el script de despliegue crea cuentas de testnet y las fondea.
+
+```powershell
+# 1. Despliega tu propia bóveda
+powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1
+
+# 2. Deja que el agente intente vaciarla
+powershell -ExecutionPolicy Bypass -File scripts/demo.ps1
+
+# 3. Abre la app web
+cd web
+npm ci
+npm run dev
+```
+
+En Linux o macOS es `./scripts/deploy.sh`, `./scripts/demo.sh` y lo mismo para la web. El botón **Run demo** envía los mismos pagos desde el navegador mientras se llena el presupuesto, y los controles del dueño funcionan con la billetera Freighter en testnet.
+
+Después de cada intento, el agente vuelve a leer la bóveda y se detiene con error si el saldo o el presupuesto difieren aunque sea por un stroop. La validación es de punta a punta contra la testnet, no solo pruebas unitarias:
+
+```bash
+cargo test --workspace     # contrato y agente
+cd web && npm test         # app web
+./scripts/e2e.sh           # todo en testnet, unos 2 minutos
+```
+
+La prueba end-to-end despliega una bóveda separada, corre la demo mientras un extraño ataca la bóveda, y luego el agente intenta cada función del dueño. También verifica que nada se pague con la bóveda pausada o sin fondos suficientes.
+
+## Decisiones de diseño
+
+- **Todo el estado es una sola entrada de almacenamiento.** Cada verificación lee la misma foto, y un pago fallido no cambia nada.
+- **Cambiar las reglas no reinicia el día.** Lo ya gastado hoy sigue contando contra el nuevo presupuesto.
+- **`initialize` es una llamada separada.** Alguien podría inicializar un contrato nuevo antes que tú, pero solo como su propia bóveda: el dueño tiene que firmar y solo funciona una vez.
+
+## Limitaciones honestas
+
+Es un proyecto de hackathon en testnet y nadie ha auditado el contrato: no lo uses con dinero real. El agente es un simulador con guion, no un modelo de lenguaje; interpreta a un agente que ya fue engañado. Y las reglas limitan el daño, pero no juzgan la compra: un agente engañado todavía puede desperdiciar el presupuesto del día en un destino permitido.
+
+El presupuesto se reinicia a las 00:00 UTC, así que un agente podría gastar dos presupuestos en minutos alrededor de medianoche. Una ventana móvil de 24 horas está en el roadmap, junto con exponer `pay` como herramienta MCP para que cualquier agente use la bóveda sin código a medida, y pagos por APIs web con x402.
+
+## Cierre
+
+Los agentes van a pagar cosas: créditos de API, datos, cómputo, otros agentes. La pregunta no es si les damos dinero, sino cuánto pueden perder en el peor día. Con AgentVaultStellar, esa respuesta es un número que el dueño eligió.
+
+Código abierto, licencia MIT: [github.com/stescobedo92/AgentVaultStellar](https://github.com/stescobedo92/AgentVaultStellar)
