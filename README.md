@@ -1,3 +1,4 @@
+
 # Welcome to my personal portfolio made with [Astro](https://astro.build)
 
 [![Deploy to GitHub Pages](https://github.com/stescobedo92/stescobedo-portfolio/actions/workflows/deploy.yml/badge.svg?branch=master)](https://github.com/stescobedo92/stescobedo-portfolio/actions/workflows/deploy.yml)
@@ -22,7 +23,9 @@
   </a>
 </p>
 
-<img align="right" width="260" src="./public/ste-avatar.jpeg" alt="Sergio Triana Escobedo" />
+<a href="https://github.com/stescobedo92">
+  <img align="right" width="260" src="https://github.com/stescobedo92.png?size=520" alt="Sergio Triana Escobedo" />
+</a>
 
 Welcome to my corner of the internet. This repository contains the source code for my personal portfolio and blog: a small, fast Astro site that presents my work, professional experience, technical writing, and selected open source projects.
 
